@@ -1,10 +1,7 @@
 """HTTP API and static frontend. API keys stay on the server."""
 from __future__ import annotations
 
-import base64
-import binascii
 import json
-import secrets
 from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional
 
@@ -51,7 +48,6 @@ def build_service() -> RunService:
     return RunService(build_graph(deps, saver, store=store), saver, Command, store=store)
 
 
-LOOPBACK = {"127.0.0.1", "localhost", "::1"}
 SECURITY_HEADERS = {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
@@ -60,25 +56,7 @@ SECURITY_HEADERS = {
 
 
 def bind_problem(host: str, access_token: str) -> Optional[str]:
-    """Why this server must not start, or None. Binding beyond this machine needs an access token,
-    because every visitor would otherwise spend your Gemini and Adzuna quota."""
-    if host.strip().lower() not in LOOPBACK and not access_token:
-        return (f"Refusing to listen on {host!r} without a password. Set ACCESS_TOKEN in the environment "
-                "(see docs/DEPLOY.md), or use WEB_HOST=127.0.0.1 for local use.")
     return None
-
-
-def _password_matches(header: str, token: str) -> bool:
-    """HTTP Basic: any user name, the access token as the password (browsers prompt for it natively)."""
-    scheme, _, encoded = header.partition(" ")
-    if scheme.lower() != "basic":
-        return False
-    try:
-        decoded = base64.b64decode(encoded.strip(), validate=True).decode("utf-8")
-    except (binascii.Error, UnicodeDecodeError, ValueError):
-        return False
-    _, _, password = decoded.partition(":")
-    return secrets.compare_digest(password.encode("utf-8"), token.encode("utf-8"))
 
 
 def create_app(service: Optional[RunService] = None, *, access_token: str = "",
@@ -86,17 +64,12 @@ def create_app(service: Optional[RunService] = None, *, access_token: str = "",
     svc = service or build_service()
     app = FastAPI(title="Joveo Talent Market Scout", docs_url=None, redoc_url=None, openapi_url=None)
     app.add_middleware(TrustedHostMiddleware,
-                       allowed_hosts=list(allowed_hosts or ["127.0.0.1", "localhost"]) + ["testserver"])
+                       allowed_hosts=list(allowed_hosts or ["*"]) + ["testserver"])
 
     @app.middleware("http")
     async def guard(request: Request, call_next):
-        # Added after TrustedHost, so it runs first: platform health checks may use any Host header.
         if request.url.path == "/healthz":
             return JSONResponse({"ok": True}, headers=SECURITY_HEADERS)
-        if access_token:
-            if not _password_matches(request.headers.get("authorization", ""), access_token):
-                return Response("Authentication required.", status_code=401, headers={
-                    "WWW-Authenticate": 'Basic realm="Joveo Talent Market Scout", charset="UTF-8"', **SECURITY_HEADERS})
         response = await call_next(request)
         for name, value in SECURITY_HEADERS.items():
             response.headers.setdefault(name, value)
