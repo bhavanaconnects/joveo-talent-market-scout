@@ -1,0 +1,2197 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-13T10:12:33.041985Z",
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "country": "in",
+  "currency": "INR",
+  "window_days": 30,
+  "request": {
+    "role": "Data Analyst",
+    "location": "Bangalore",
+    "experience_level": null,
+    "work_mode": null,
+    "currency": null
+  },
+  "data_available": true,
+  "summary": "In Bangalore, 150 relevant postings for Data Analyst were analysed within the last 30 days. The hiring outlook is Hard to fill, supported by 4 signals.",
+  "insights": [
+    {
+      "id": "demand",
+      "topic": "demand",
+      "finding": "150 relevant postings for Data Analyst in Bangalore were analysed (posted within the last 30 days).",
+      "implication": null,
+      "confidence": "High",
+      "confidence_reasons": [
+        "150 relevant postings (High needs 100+, Medium 30+).",
+        "Weaker sections: salary."
+      ],
+      "postings_behind": 150,
+      "posting_ids": [
+        "5969568911",
+        "5983734064",
+        "5989783492",
+        "5987239980",
+        "5972370915",
+        "5982300432",
+        "5964774530",
+        "6000805227",
+        "6002220974",
+        "6001461608",
+        "5972408749",
+        "5979238099",
+        "5995666089",
+        "6000804540",
+        "5996767200",
+        "5987233012",
+        "5988869393",
+        "5996252513",
+        "5997996462",
+        "5991319463",
+        "5986177203",
+        "5970531286",
+        "5994548741",
+        "5973111570",
+        "5990723811",
+        "5987462482",
+        "5964494066",
+        "5983333533",
+        "6000814523",
+        "6000805333",
+        "5975254354",
+        "5964782207",
+        "5988869388",
+        "5993508417",
+        "6001429083",
+        "5967974292",
+        "5996926719",
+        "5993596793",
+        "5972595057",
+        "5970562569",
+        "5987835937",
+        "5986479610",
+        "5989786317",
+        "5993356835",
+        "5996255177",
+        "5988271203",
+        "5984919007",
+        "5985833675",
+        "5965395340",
+        "5978647204",
+        "5994272064",
+        "5996267978",
+        "5999171090",
+        "5983333916",
+        "5998119869",
+        "5989225267",
+        "5989815714",
+        "5979867013",
+        "5989807319",
+        "5964769841",
+        "5986169743",
+        "5978634946",
+        "5990725079",
+        "5966103129",
+        "5988259882",
+        "5989225523",
+        "5990727962",
+        "5999935045",
+        "5989549926",
+        "6001455052",
+        "5983333856",
+        "5983007290",
+        "5965393270",
+        "5981754868",
+        "5996268818",
+        "5993478475",
+        "5993626762",
+        "5982438452",
+        "5964779501",
+        "5980304098",
+        "5987452653",
+        "5984617862",
+        "5987436947",
+        "5997996266",
+        "5973692224",
+        "5994949130",
+        "5989213908",
+        "5970550456",
+        "5986482253",
+        "5992087968",
+        "5966625143",
+        "5980457177",
+        "5986470874",
+        "5979852918",
+        "5986069907",
+        "5987462770",
+        "5997830258",
+        "5975006996",
+        "5988869493",
+        "5979215123",
+        "6001462765",
+        "5994826359",
+        "5967713182",
+        "5989213693",
+        "6002221261",
+        "5978008481",
+        "5964755241",
+        "5984617191",
+        "5991338160",
+        "5990726055",
+        "5989789477",
+        "5995405661",
+        "5996261683",
+        "5988099632",
+        "6000046221",
+        "6000046227",
+        "5988099711",
+        "5994799297",
+        "5972598232",
+        "6001458545",
+        "5971213968",
+        "5990725336",
+        "5988623154",
+        "5989808804",
+        "5985833673",
+        "5984590352",
+        "5991932967",
+        "6002218535",
+        "5981042737",
+        "5976847007",
+        "5979237377",
+        "5989225269",
+        "5989806387",
+        "5989824958",
+        "5964003925",
+        "5989202088",
+        "5976847008",
+        "5973100367",
+        "5988276692",
+        "6000607337",
+        "5988269070",
+        "5971227624",
+        "5981466151",
+        "5973111595",
+        "5995668022",
+        "5995667921",
+        "5964194640",
+        "5994907451",
+        "5974345927",
+        "5995666742"
+      ],
+      "ids_truncated": false,
+      "evidence_by_item": {},
+      "metrics": [
+        "overview.total_relevant"
+      ],
+      "traceable": true
+    },
+    {
+      "id": "recency",
+      "topic": "recency",
+      "finding": "45 of 150 dated postings (30%) were posted in the last 7 days; the median posting is 9.5 days old.",
+      "implication": "30.0% of dated postings are from the last 7 days, indicating steady recent activity.",
+      "confidence": "High",
+      "confidence_reasons": [
+        "150 relevant postings (High needs 100+, Medium 30+)."
+      ],
+      "postings_behind": 150,
+      "posting_ids": [
+        "6000805227",
+        "6002220974",
+        "6001461608",
+        "5995666089",
+        "6000804540",
+        "5996767200",
+        "5996252513",
+        "5997996462",
+        "5994548741",
+        "6000814523",
+        "6000805333",
+        "5993508417",
+        "6001429083",
+        "5996926719",
+        "5993596793",
+        "5993356835",
+        "5996255177",
+        "5994272064",
+        "5996267978",
+        "5999171090",
+        "5998119869",
+        "5999935045",
+        "6001455052",
+        "5996268818",
+        "5993478475",
+        "5993626762",
+        "5997996266",
+        "5994949130",
+        "5992087968",
+        "5997830258",
+        "6001462765",
+        "5994826359",
+        "6002221261",
+        "5995405661",
+        "5996261683",
+        "6000046221",
+        "6000046227",
+        "5994799297",
+        "6001458545",
+        "6002218535",
+        "6000607337",
+        "5995668022",
+        "5995667921",
+        "5994907451",
+        "5995666742"
+      ],
+      "ids_truncated": false,
+      "evidence_by_item": {},
+      "metrics": [
+        "overview.recent.last_7_days",
+        "overview.recent.median_age_days"
+      ],
+      "traceable": true
+    },
+    {
+      "id": "compensation",
+      "topic": "compensation",
+      "finding": "Among the 9 postings that disclose pay, the median annual salary is INR 1,450,000 (14.5 lakh) and the middle 50% earn INR 700,000 (7.0 lakh) to INR 1,900,000 (19.0 lakh).",
+      "implication": "Since this finding has Low confidence, treat this salary data as directional when planning compensation budgets.",
+      "confidence": "Low",
+      "confidence_reasons": [
+        "9 disclosed salaries (High needs 30+, Medium 10+).",
+        "Only 6.0% of postings disclose pay; employers that publish salaries may not represent the whole market.",
+        "1 of 9 figures looked hourly or monthly and were converted to annual (2080 hours/year, 12 months/year). The pay period is inferred from the size of the number because the API gives no period field."
+      ],
+      "postings_behind": 9,
+      "posting_ids": [
+        "5987233012",
+        "5997996462",
+        "5964494066",
+        "5967974292",
+        "5993596793",
+        "5997996266",
+        "5981042737",
+        "5973100367",
+        "5994907451"
+      ],
+      "ids_truncated": false,
+      "evidence_by_item": {},
+      "metrics": [
+        "salary.median",
+        "salary.p25",
+        "salary.p75",
+        "salary.disclosed_count"
+      ],
+      "traceable": true
+    },
+    {
+      "id": "salary_transparency",
+      "topic": "salary_transparency",
+      "finding": "9 of 150 postings (6%) state a real salary.",
+      "implication": null,
+      "confidence": "High",
+      "confidence_reasons": [
+        "Only 6.0% of postings disclose pay; employers that publish salaries may not represent the whole market."
+      ],
+      "postings_behind": 150,
+      "posting_ids": [
+        "5987233012",
+        "5997996462",
+        "5964494066",
+        "5967974292",
+        "5993596793",
+        "5997996266",
+        "5981042737",
+        "5973100367",
+        "5994907451"
+      ],
+      "ids_truncated": false,
+      "evidence_by_item": {},
+      "metrics": [
+        "salary.disclosure_pct",
+        "salary.disclosed_count"
+      ],
+      "traceable": true
+    },
+    {
+      "id": "skills",
+      "topic": "skills",
+      "finding": "The most requested technical skills are SQL (5.3%), Data visualization (4.7%), Data Analytics (4%), analytics (4%), Salesforce (3.3%), as a share of the 150 postings with a description. The most requested professional skills are Stakeholder management (17.3%), Data Analyst (9.3%), Analytical skills (5.3%).",
+      "implication": null,
+      "confidence": "Medium",
+      "confidence_reasons": [
+        "150 postings with descriptions (High needs 50+, Medium 20+).",
+        "Descriptions are short (median 500 characters), likely a snippet of the full advert, so skill percentages are probably understated."
+      ],
+      "postings_behind": 150,
+      "posting_ids": [
+        "5983734064",
+        "6000805227",
+        "5996767200",
+        "5988869393",
+        "5997996462",
+        "5986177203",
+        "5983333533",
+        "5988869388",
+        "5993596793",
+        "5987835937",
+        "5986479610",
+        "5989786317",
+        "5993356835",
+        "5996255177",
+        "5998119869",
+        "5979867013",
+        "5983333856",
+        "5980304098",
+        "5984617862",
+        "5994949130",
+        "5990725336",
+        "5984590352",
+        "5981042737",
+        "5964194640",
+        "5994907451",
+        "5995666742"
+      ],
+      "ids_truncated": false,
+      "evidence_by_item": {
+        "SQL": [
+          "5983734064",
+          "6000805227",
+          "5996767200",
+          "5993596793",
+          "5998119869",
+          "5979867013",
+          "5983333856",
+          "5994907451"
+        ],
+        "Data visualization": [
+          "5983734064",
+          "5996767200",
+          "5997996462",
+          "5983333533",
+          "5986479610",
+          "5983333856",
+          "5964194640"
+        ],
+        "Data Analytics": [
+          "6000805227",
+          "5988869393",
+          "5986177203",
+          "5988869388",
+          "5993356835",
+          "5995666742"
+        ],
+        "analytics": [
+          "5996767200",
+          "5987835937",
+          "5989786317",
+          "5996255177",
+          "5990725336",
+          "5984590352"
+        ],
+        "Salesforce": [
+          "5996255177",
+          "5980304098",
+          "5984617862",
+          "5994949130",
+          "5981042737"
+        ]
+      },
+      "metrics": [
+        "skills.technical",
+        "skills.professional",
+        "skills.postings_analyzed"
+      ],
+      "traceable": true
+    },
+    {
+      "id": "employers",
+      "topic": "employers",
+      "finding": "106 employers posted the 150 postings that name one; the most active are Amazon (4), Eurofins GSC IT DC (4), ascendion (3), and the top 5 account for 11.3% of all postings.",
+      "implication": null,
+      "confidence": "High",
+      "confidence_reasons": [
+        "150 of 150 postings name an employer."
+      ],
+      "postings_behind": 150,
+      "posting_ids": [
+        "5969568911",
+        "5987239980",
+        "5988869393",
+        "5988869388",
+        "5986479610",
+        "5978634946",
+        "5990725079",
+        "5989213908",
+        "5989213693",
+        "5978008481",
+        "5988099632",
+        "5990725336",
+        "5991932967",
+        "6002218535",
+        "6000607337",
+        "5988269070",
+        "5964194640"
+      ],
+      "ids_truncated": false,
+      "evidence_by_item": {
+        "Amazon": [
+          "5990725079",
+          "5990725336",
+          "6002218535",
+          "5964194640"
+        ],
+        "Eurofins GSC IT DC": [
+          "5969568911",
+          "5988869393",
+          "5988869388",
+          "5988099632"
+        ],
+        "ascendion": [
+          "5987239980",
+          "5991932967",
+          "6000607337"
+        ],
+        "JPMorganChase": [
+          "5986479610",
+          "5978634946",
+          "5988269070"
+        ],
+        "Kroger Capability Center": [
+          "5989213908",
+          "5989213693",
+          "5978008481"
+        ]
+      },
+      "metrics": [
+        "employers.top",
+        "employers.unique_employers"
+      ],
+      "traceable": true
+    },
+    {
+      "id": "seniority",
+      "topic": "seniority",
+      "finding": "Seniority as written in job titles: Mid / not stated in title 68%, Senior / lead 27.3%, Management 4%, Entry-level 0.7%.",
+      "implication": null,
+      "confidence": "Medium",
+      "confidence_reasons": [
+        "Seniority is inferred from words in the title, so it is approximate.",
+        "150 relevant postings (High needs 100+, Medium 30+)."
+      ],
+      "postings_behind": 150,
+      "posting_ids": [
+        "5996767200",
+        "5987233012",
+        "5988869393",
+        "5997996462",
+        "5986177203",
+        "5970531286",
+        "5994548741",
+        "5990723811",
+        "5987462482",
+        "6000814523",
+        "6001429083",
+        "5996926719",
+        "5993356835",
+        "5988271203",
+        "5965395340",
+        "5989225267",
+        "5989815714",
+        "5979867013",
+        "5993626762",
+        "5987452653",
+        "5987436947",
+        "5989213908",
+        "5986482253",
+        "5992087968",
+        "5980457177",
+        "5975006996",
+        "5988869493",
+        "6001462765",
+        "5989213693",
+        "6002221261",
+        "5978008481",
+        "5984617191",
+        "5990726055",
+        "5989789477",
+        "5996261683",
+        "5988099711",
+        "5972598232",
+        "5971213968",
+        "5989808804",
+        "5985833673",
+        "5981042737",
+        "5979237377",
+        "5989225269",
+        "5989806387",
+        "5964003925",
+        "5989202088",
+        "5974345927"
+      ],
+      "ids_truncated": false,
+      "evidence_by_item": {
+        "Entry-level": [
+          "5979852918"
+        ]
+      },
+      "metrics": [
+        "overview.seniority_mix"
+      ],
+      "traceable": true
+    },
+    {
+      "id": "work_mode",
+      "topic": "work_mode",
+      "finding": "7.3% of postings state a work mode in their text (On-site 3.3%, Hybrid 2.7%, Remote 1.3%); the rest do not say.",
+      "implication": null,
+      "confidence": "Medium",
+      "confidence_reasons": [
+        "Work mode is read from keywords in the posting text, so it is approximate."
+      ],
+      "postings_behind": 150,
+      "posting_ids": [
+        "5989783492",
+        "5972595057",
+        "5988259882",
+        "5989549926",
+        "5965393270",
+        "5993478475",
+        "5986470874",
+        "6000046227",
+        "5979237377",
+        "5995668022",
+        "5994907451"
+      ],
+      "ids_truncated": false,
+      "evidence_by_item": {},
+      "metrics": [
+        "overview.work_mode_mix"
+      ],
+      "traceable": true
+    },
+    {
+      "id": "outlook",
+      "topic": "outlook",
+      "finding": "The hiring outlook is Hard to fill. Score 4 of 7 possible points (57%) across 4 signals.",
+      "implication": null,
+      "confidence": "Medium",
+      "confidence_reasons": [
+        "150 postings and 4 usable signals.",
+        "Capped below High because the outlook infers hiring difficulty from demand-side data only."
+      ],
+      "postings_behind": 150,
+      "posting_ids": [
+        "5969568911",
+        "5983734064",
+        "5989783492",
+        "5987239980",
+        "5972370915",
+        "5982300432",
+        "5964774530",
+        "6000805227",
+        "6002220974",
+        "6001461608",
+        "5972408749",
+        "5979238099",
+        "5995666089",
+        "6000804540",
+        "5996767200",
+        "5987233012",
+        "5988869393",
+        "5996252513",
+        "5997996462",
+        "5991319463",
+        "5986177203",
+        "5970531286",
+        "5994548741",
+        "5973111570",
+        "5990723811",
+        "5987462482",
+        "5964494066",
+        "5983333533",
+        "6000814523",
+        "6000805333",
+        "5975254354",
+        "5964782207",
+        "5988869388",
+        "5993508417",
+        "6001429083",
+        "5967974292",
+        "5996926719",
+        "5993596793",
+        "5972595057",
+        "5970562569",
+        "5987835937",
+        "5986479610",
+        "5989786317",
+        "5993356835",
+        "5996255177",
+        "5988271203",
+        "5984919007",
+        "5985833675",
+        "5965395340",
+        "5978647204",
+        "5994272064",
+        "5996267978",
+        "5999171090",
+        "5983333916",
+        "5998119869",
+        "5989225267",
+        "5989815714",
+        "5979867013",
+        "5989807319",
+        "5964769841",
+        "5986169743",
+        "5978634946",
+        "5990725079",
+        "5966103129",
+        "5988259882",
+        "5989225523",
+        "5990727962",
+        "5999935045",
+        "5989549926",
+        "6001455052",
+        "5983333856",
+        "5983007290",
+        "5965393270",
+        "5981754868",
+        "5996268818",
+        "5993478475",
+        "5993626762",
+        "5982438452",
+        "5964779501",
+        "5980304098",
+        "5987452653",
+        "5984617862",
+        "5987436947",
+        "5997996266",
+        "5973692224",
+        "5994949130",
+        "5989213908",
+        "5970550456",
+        "5986482253",
+        "5992087968",
+        "5966625143",
+        "5980457177",
+        "5986470874",
+        "5979852918",
+        "5986069907",
+        "5987462770",
+        "5997830258",
+        "5975006996",
+        "5988869493",
+        "5979215123",
+        "6001462765",
+        "5994826359",
+        "5967713182",
+        "5989213693",
+        "6002221261",
+        "5978008481",
+        "5964755241",
+        "5984617191",
+        "5991338160",
+        "5990726055",
+        "5989789477",
+        "5995405661",
+        "5996261683",
+        "5988099632",
+        "6000046221",
+        "6000046227",
+        "5988099711",
+        "5994799297",
+        "5972598232",
+        "6001458545",
+        "5971213968",
+        "5990725336",
+        "5988623154",
+        "5989808804",
+        "5985833673",
+        "5984590352",
+        "5991932967",
+        "6002218535",
+        "5981042737",
+        "5976847007",
+        "5979237377",
+        "5989225269",
+        "5989806387",
+        "5989824958",
+        "5964003925",
+        "5989202088",
+        "5976847008",
+        "5973100367",
+        "5988276692",
+        "6000607337",
+        "5988269070",
+        "5971227624",
+        "5981466151",
+        "5973111595",
+        "5995668022",
+        "5995667921",
+        "5964194640",
+        "5994907451",
+        "5974345927",
+        "5995666742"
+      ],
+      "ids_truncated": false,
+      "evidence_by_item": {},
+      "metrics": [
+        "outlook.label",
+        "outlook.score"
+      ],
+      "traceable": true
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Data Analyst",
+    "title_options": [
+      {
+        "title": "Business Analyst",
+        "postings": 87
+      },
+      {
+        "title": "Data Analyst",
+        "postings": 57
+      },
+      {
+        "title": "Data Reporting Analyst",
+        "postings": 5
+      },
+      {
+        "title": "Data Analytics Specialist",
+        "postings": 1
+      }
+    ],
+    "salary_band": {
+      "currency": "INR",
+      "low": 700000.0,
+      "high": 1900000.0,
+      "median": 1450000.0,
+      "based_on_postings": 9,
+      "confidence": "Low",
+      "note": "Middle 50% of 9 disclosed annual salaries (INR). Directional only: few postings disclose pay. 1 figure(s) were converted from hourly or monthly pay."
+    },
+    "lead_skills": [
+      "SQL",
+      "Data visualization",
+      "Data Analytics",
+      "analytics",
+      "Salesforce"
+    ],
+    "rationale": "Data Analyst is chosen as the suggested title because it matches the target role, and the lead skills reflect the top technical skills requested in the postings.",
+    "notes": [
+      "Expect a long time-to-hire or a premium on pay."
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Hard to fill",
+    "reason": "The hiring outlook is Hard to fill because it scored 4 of 7 possible points across 4 signals.",
+    "score": 4,
+    "max_score": 7,
+    "insufficient_evidence": false,
+    "confidence": "Medium"
+  },
+  "overall_confidence": "High",
+  "overall_confidence_reasons": [
+    "150 relevant postings (High needs 100+, Medium 30+).",
+    "Weaker sections: salary."
+  ],
+  "limitations": [
+    "Adzuna lists job adverts, not hires or candidate supply: this brief describes employer demand.",
+    "Postings are the results the API returned for the searched titles and date window, not a random sample of the market.",
+    "Adzuna reported about 712 matching listings in the last search round (counts can overlap across title variants); 150 relevant unique postings were analysed.",
+    "Only 6.0% of postings disclose salary; the statistics describe that subset only.",
+    "Descriptions are short (median 500 characters), probably a snippet of the full advert; skill frequencies are likely understated and skills outside the tracked list are not counted."
+  ],
+  "run_notes": {
+    "questions_and_answers": [],
+    "clarification_rounds": 0,
+    "search_attempts": [
+      {
+        "attempt": 0,
+        "titles": [
+          "Data Analyst",
+          "Business Analyst",
+          "Data Analytics Specialist",
+          "Data Reporting Analyst"
+        ],
+        "location": "Bangalore",
+        "max_days_old": 30,
+        "pool_size": 189,
+        "relevant": 150,
+        "irrelevant": 39
+      }
+    ],
+    "postings_fetched": 218,
+    "duplicates_removed": 29,
+    "postings_analysed": 150,
+    "assumptions": [
+      "All postings in a run come from one Adzuna country and therefore one currency (INR); no currency conversion is performed and currencies are never mixed.",
+      "Each posting contributes one annual figure: the midpoint of its stated range (or its single stated figure).",
+      "The pay period is inferred from the number's size (below 2,000 = hourly, below 40,000 = monthly, otherwise annual, for INR); hourly x 2080, monthly x 12.",
+      "Percentiles use linear interpolation (the same method as Excel's PERCENTILE.INC).",
+      "Skills come from a curated taxonomy matched against each posting's title and description; a skill is counted once per posting.",
+      "Seniority is read from title words and work mode from text keywords; both are approximations.",
+      "An LLM also read the postings in batches; a skill it proposed was kept only if that posting's text supports it, then counted with the curated list."
+    ],
+    "notes": [
+      "User approved the search plan.",
+      "BatchSkills: primary model failed (GoogleAPIError: provider temporarily unavailable).",
+      "BatchSkills: succeeded on fallback model, attempt 1.",
+      "BatchSkills: succeeded on primary model, attempt 2."
+    ]
+  },
+  "sources": [
+    {
+      "id": "5969568911",
+      "title": "Data Analyst",
+      "company": "Eurofins GSC IT DC",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-18T06:48:50Z",
+      "url": "https://www.adzuna.in/details/5969568911?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5983734064",
+      "title": "Data Analyst",
+      "company": "Smiths Detection",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-01T07:05:49Z",
+      "url": "https://www.adzuna.in/details/5983734064?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5989783492",
+      "title": "Data Analyst",
+      "company": "India’s first online school",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-04T22:07:50Z",
+      "url": "https://www.adzuna.in/details/5989783492?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5987239980",
+      "title": "Data Analyst",
+      "company": "ascendion",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-03T09:43:44Z",
+      "url": "https://www.adzuna.in/details/5987239980?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5972370915",
+      "title": "Data Analyst",
+      "company": "Gururo",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-20T09:33:51Z",
+      "url": "https://www.adzuna.in/details/5972370915?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5982300432",
+      "title": "Data Analyst",
+      "company": "IBM",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-29T09:41:51Z",
+      "url": "https://www.adzuna.in/details/5982300432?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5964774530",
+      "title": "Data Analyst",
+      "company": "Fam",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-13T22:20:16Z",
+      "url": "https://www.adzuna.in/details/5964774530?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "6000805227",
+      "title": "Data Analyst",
+      "company": "Kyndryl",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-12T12:46:17Z",
+      "url": "https://www.adzuna.in/details/6000805227?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "6002220974",
+      "title": "Data Analyst",
+      "company": "Target",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-13T12:48:43Z",
+      "url": "https://www.adzuna.in/details/6002220974?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "6001461608",
+      "title": "Data Analyst",
+      "company": "Cisco",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-12T22:34:04Z",
+      "url": "https://www.adzuna.in/details/6001461608?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5972408749",
+      "title": "Data Analyst",
+      "company": "Aditi Tech Consulting Private Limited",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-20T09:41:04Z",
+      "url": "https://www.adzuna.in/details/5972408749?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5979238099",
+      "title": "Data Analyst",
+      "company": "Zimmer Biomet",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-26T12:42:37Z",
+      "url": "https://www.adzuna.in/details/5979238099?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5995666089",
+      "title": "Data Analyst",
+      "company": "Danaher Corporation",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-09T12:44:10Z",
+      "url": "https://www.adzuna.in/details/5995666089?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "6000804540",
+      "title": "Data Analyst",
+      "company": "Insight Global",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-12T12:46:12Z",
+      "url": "https://www.adzuna.in/details/6000804540?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5996767200",
+      "title": "Senior Data Analyst",
+      "company": "Smiths Detection",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-10T07:20:23Z",
+      "url": "https://www.adzuna.in/details/5996767200?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5987233012",
+      "title": "Sr. Data Analyst",
+      "company": "Time Hack Consulting",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-03T09:40:21Z",
+      "url": "https://www.adzuna.in/details/5987233012?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": true
+    },
+    {
+      "id": "5988869393",
+      "title": "Senior Data Analyst",
+      "company": "Eurofins GSC IT DC",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-04T07:24:41Z",
+      "url": "https://www.adzuna.in/details/5988869393?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5996252513",
+      "title": "Data Analyst II",
+      "company": "MiQ",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-09T22:13:58Z",
+      "url": "https://www.adzuna.in/details/5996252513?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5997996462",
+      "title": "Senior Data Analyst",
+      "company": "Scripbox",
+      "location": "Richmond Town, Bangalore",
+      "posted": "2026-12-10T20:50:04Z",
+      "url": "https://www.adzuna.in/details/5997996462?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": true
+    },
+    {
+      "id": "5991319463",
+      "title": "Data Analyst- Finance",
+      "company": "Paytm",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-05T22:11:21Z",
+      "url": "https://www.adzuna.in/details/5991319463?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5986177203",
+      "title": "(Senior) Data Analyst",
+      "company": "Euromonitor",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-02T18:18:10Z",
+      "url": "https://www.adzuna.in/details/5986177203?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5970531286",
+      "title": "Senior Data Analyst",
+      "company": "Noora Health",
+      "location": "Indiranagar, Bangalore",
+      "posted": "2026-11-18T22:11:44Z",
+      "url": "https://www.adzuna.in/details/5970531286?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5994548741",
+      "title": "Senior Data Analyst",
+      "company": "7-Eleven Global Solution Center – India",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-08T18:22:15Z",
+      "url": "https://www.adzuna.in/details/5994548741?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5973111570",
+      "title": "AI Data Analyst",
+      "company": "Rockwell Automation",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-20T22:34:58Z",
+      "url": "https://www.adzuna.in/details/5973111570?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5990723811",
+      "title": "Senior Data Analyst",
+      "company": "Epsilon",
+      "location": "Ramakrishna Hegde Nagar, Bangalore",
+      "posted": "2026-12-05T12:41:12Z",
+      "url": "https://www.adzuna.in/details/5990723811?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5987462482",
+      "title": "Senior Data Analyst",
+      "company": "Target",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-03T12:43:48Z",
+      "url": "https://www.adzuna.in/details/5987462482?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5964494066",
+      "title": "Clinical Data Analyst",
+      "company": "HyrHub",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-13T18:33:17Z",
+      "url": "https://www.adzuna.in/details/5964494066?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": true
+    },
+    {
+      "id": "5983333533",
+      "title": "DATA ANALYST L3",
+      "company": "Wipro",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-30T18:17:20Z",
+      "url": "https://www.adzuna.in/details/5983333533?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "6000814523",
+      "title": "Sr. Data Analyst",
+      "company": "Stanley Black and Decker",
+      "location": "Koramangala, Bangalore",
+      "posted": "2026-12-12T12:47:34Z",
+      "url": "https://www.adzuna.in/details/6000814523?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "6000805333",
+      "title": "Clinical Data Analyst II",
+      "company": "Labcorp",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-12T12:46:18Z",
+      "url": "https://www.adzuna.in/details/6000805333?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5975254354",
+      "title": "Blockchain Reference Data Analyst",
+      "company": "Lukka",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-22T22:25:15Z",
+      "url": "https://www.adzuna.in/details/5975254354?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5964782207",
+      "title": "Finance and Strategy Data Analyst",
+      "company": "Stripe",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-13T22:28:07Z",
+      "url": "https://www.adzuna.in/details/5964782207?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5988869388",
+      "title": "BI/Data Analyst - Power Platform",
+      "company": "Eurofins GSC IT DC",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-04T07:24:41Z",
+      "url": "https://www.adzuna.in/details/5988869388?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5993508417",
+      "title": "Data Analyst-IDI-CSR COE",
+      "company": "Sattva Consulting",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-07T22:08:56Z",
+      "url": "https://www.adzuna.in/details/5993508417?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "6001429083",
+      "title": "Senior Analyst/Associate - Data Analyst",
+      "company": "Future Standard",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-12T22:10:19Z",
+      "url": "https://www.adzuna.in/details/6001429083?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5967974292",
+      "title": "Business Analyst Data Analyst JobID JC0015828",
+      "company": "WLEN WorldJobs LLP",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-16T22:16:20Z",
+      "url": "https://www.adzuna.in/details/5967974292?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": true
+    },
+    {
+      "id": "5996926719",
+      "title": "Lead, Digital Governance and IT Data Analyst",
+      "company": "Schneider Electric",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-10T09:55:36Z",
+      "url": "https://www.adzuna.in/details/5996926719?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5993596793",
+      "title": "Data Operation Analyst",
+      "company": "Acme Services Private Limited",
+      "location": "Richmond Town, Bangalore",
+      "posted": "2026-12-08T00:28:53Z",
+      "url": "https://www.adzuna.in/details/5993596793?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": true
+    },
+    {
+      "id": "5972595057",
+      "title": "Data Analyst and Auditor Support - Environment Health and Safety",
+      "company": "3M",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-20T12:35:39Z",
+      "url": "https://www.adzuna.in/details/5972595057?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5970562569",
+      "title": "Data Science Analyst",
+      "company": "eBay",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-18T22:33:07Z",
+      "url": "https://www.adzuna.in/details/5970562569?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5987835937",
+      "title": "Data Management Analyst",
+      "company": "Weekday AI",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-03T18:19:12Z",
+      "url": "https://www.adzuna.in/details/5987835937?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5986479610",
+      "title": "Data Visualization - Analyst",
+      "company": "JPMorganChase",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-02T22:25:57Z",
+      "url": "https://www.adzuna.in/details/5986479610?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5989786317",
+      "title": "Data Management Analyst",
+      "company": "Weekday",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-04T22:10:07Z",
+      "url": "https://www.adzuna.in/details/5989786317?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5993356835",
+      "title": "Senior Data Analyst, Ingredients (6 Months Fixed Contract)",
+      "company": "Euromonitor",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-07T18:20:57Z",
+      "url": "https://www.adzuna.in/details/5993356835?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5996255177",
+      "title": "Salesforce Data & Reporting Analyst",
+      "company": "Cushman & Wakefield",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-09T22:16:01Z",
+      "url": "https://www.adzuna.in/details/5996255177?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5988271203",
+      "title": "Senior Data Governance Analyst",
+      "company": "Finastra Technology",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-03T22:12:52Z",
+      "url": "https://www.adzuna.in/details/5988271203?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5984919007",
+      "title": "Product Development Data Analyst and Client Reporting Specialist, Assistant Vice President",
+      "company": "State Street",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-01T22:41:19Z",
+      "url": "https://www.adzuna.in/details/5984919007?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5985833675",
+      "title": "Data Science Analyst - Cigna Healthcare",
+      "company": "The Cigna Group",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-02T12:45:09Z",
+      "url": "https://www.adzuna.in/details/5985833675?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5965395340",
+      "title": "Sr. Data Research Analyst II",
+      "company": "RELX INC",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-14T12:32:14Z",
+      "url": "https://www.adzuna.in/details/5965395340?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5978647204",
+      "title": "Analyst - Data Engineer",
+      "company": "AstraZeneca",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-25T22:34:38Z",
+      "url": "https://www.adzuna.in/details/5978647204?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5994272064",
+      "title": "ANALYST DATA & INSIGHTS",
+      "company": "TE Connectivity",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-08T12:45:59Z",
+      "url": "https://www.adzuna.in/details/5994272064?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5996267978",
+      "title": "Analyst, Data Management",
+      "company": "BlackRock",
+      "location": "Richmond Town, Bangalore",
+      "posted": "2026-12-09T22:27:53Z",
+      "url": "https://www.adzuna.in/details/5996267978?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5999171090",
+      "title": "Analyst, Data Management",
+      "company": "BlackRock",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-11T12:44:27Z",
+      "url": "https://www.adzuna.in/details/5999171090?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5983333916",
+      "title": "Data Management Analyst (EMEA Time Zone)",
+      "company": "Qualcomm",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-30T18:17:22Z",
+      "url": "https://www.adzuna.in/details/5983333916?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5998119869",
+      "title": "GIS Analyst - Data Solutions",
+      "company": "Azira",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-10T22:22:50Z",
+      "url": "https://www.adzuna.in/details/5998119869?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5989225267",
+      "title": "Senior Analyst, Data Automation",
+      "company": "J&J Family of Companies",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-04T12:44:36Z",
+      "url": "https://www.adzuna.in/details/5989225267?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5989815714",
+      "title": "Senior Analyst, Data Automation",
+      "company": "Johnson & Johnson",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-04T22:34:19Z",
+      "url": "https://www.adzuna.in/details/5989815714?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5979867013",
+      "title": "Lead Data Management Analyst(UR Regulatory Reporting) - R01571480",
+      "company": "Brillio",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-26T22:25:06Z",
+      "url": "https://www.adzuna.in/details/5979867013?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5989807319",
+      "title": "Technical Business Analyst – Data & Digital",
+      "company": "Resmed",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-04T22:24:50Z",
+      "url": "https://www.adzuna.in/details/5989807319?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5964769841",
+      "title": "Analyst, Data Governance & Reporting, Brio India",
+      "company": "Revantage",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-13T22:16:30Z",
+      "url": "https://www.adzuna.in/details/5964769841?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5986169743",
+      "title": "Business Analyst, Global Solutions & Risk Compliance (GSRC)",
+      "company": "ADCI - Karnataka",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-02T18:08:44Z",
+      "url": "https://www.adzuna.in/details/5986169743?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5978634946",
+      "title": "Data Management Financial Controller-Analyst",
+      "company": "JPMorganChase",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-25T22:20:21Z",
+      "url": "https://www.adzuna.in/details/5978634946?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5990725079",
+      "title": "Business Analyst, Global Solutions & Risk Compliance (GSRC)",
+      "company": "Amazon",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-05T12:41:44Z",
+      "url": "https://www.adzuna.in/details/5990725079?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5966103129",
+      "title": "Analyst Planview Platform Data & Reporting",
+      "company": "Magna International",
+      "location": "Rameshnagar, Bangalore",
+      "posted": "2026-11-14T22:31:45Z",
+      "url": "https://www.adzuna.in/details/5966103129?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5988259882",
+      "title": "Business Analyst",
+      "company": "India’s first online school",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-03T22:07:13Z",
+      "url": "https://www.adzuna.in/details/5988259882?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5989225523",
+      "title": "Business Analyst III",
+      "company": "ThermoFisher Scientific",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-04T12:44:58Z",
+      "url": "https://www.adzuna.in/details/5989225523?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5990727962",
+      "title": "Business Analyst",
+      "company": "NetApp",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-05T12:43:59Z",
+      "url": "https://www.adzuna.in/details/5990727962?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5999935045",
+      "title": "Business Analyst",
+      "company": "ZEISS",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-11T22:26:38Z",
+      "url": "https://www.adzuna.in/details/5999935045?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5989549926",
+      "title": "Business Analyst",
+      "company": "Lokal App",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-04T18:18:35Z",
+      "url": "https://www.adzuna.in/details/5989549926?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "6001455052",
+      "title": "Business Analyst",
+      "company": "Cisco",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-12T22:27:25Z",
+      "url": "https://www.adzuna.in/details/6001455052?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5983333856",
+      "title": "Business Analyst",
+      "company": "Flexing It",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-30T18:17:21Z",
+      "url": "https://www.adzuna.in/details/5983333856?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5983007290",
+      "title": "Business Analyst",
+      "company": "Infosys Limited",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-30T09:42:25Z",
+      "url": "https://www.adzuna.in/details/5983007290?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5965393270",
+      "title": "Business Analyst",
+      "company": "Cognizant",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-14T12:31:29Z",
+      "url": "https://www.adzuna.in/details/5965393270?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5981754868",
+      "title": "Business Analyst",
+      "company": "AppsForBharat",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-28T18:16:57Z",
+      "url": "https://www.adzuna.in/details/5981754868?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5996268818",
+      "title": "Business Analyst",
+      "company": "CoinDCX",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-09T22:29:15Z",
+      "url": "https://www.adzuna.in/details/5996268818?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5993478475",
+      "title": "ServiceNow Business Analyst",
+      "company": "Datamatics Technologies",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-07T21:13:45Z",
+      "url": "https://www.adzuna.in/details/5993478475?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5993626762",
+      "title": "Senior Business Analyst",
+      "company": "Version 1",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-08T01:14:17Z",
+      "url": "https://www.adzuna.in/details/5993626762?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5982438452",
+      "title": "ServiceNow Business Analyst",
+      "company": "Fresenius Medical Care",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-29T12:43:21Z",
+      "url": "https://www.adzuna.in/details/5982438452?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5964779501",
+      "title": "Business Analyst - R01573140",
+      "company": "Brillio",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-13T22:25:12Z",
+      "url": "https://www.adzuna.in/details/5964779501?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5980304098",
+      "title": "Salesforce Business analyst",
+      "company": "Cognizant Technology Solutions India Pvt Ltd",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-27T09:40:30Z",
+      "url": "https://www.adzuna.in/details/5980304098?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5987452653",
+      "title": "Lead Business Analyst",
+      "company": "FM India",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-03T12:38:32Z",
+      "url": "https://www.adzuna.in/details/5987452653?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5984617862",
+      "title": "Salesforce Business Analyst",
+      "company": "Weekday AI",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-01T18:25:20Z",
+      "url": "https://www.adzuna.in/details/5984617862?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5987436947",
+      "title": "Manager - Business Analyst",
+      "company": "Waters",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-03T12:32:08Z",
+      "url": "https://www.adzuna.in/details/5987436947?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5997996266",
+      "title": "Associate Business Analyst",
+      "company": "SuperProcure",
+      "location": "Richmond Town, Bangalore",
+      "posted": "2026-12-10T20:50:02Z",
+      "url": "https://www.adzuna.in/details/5997996266?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": true
+    },
+    {
+      "id": "5973692224",
+      "title": "IT Business Analyst",
+      "company": "Zimmer Biomet",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-21T12:39:26Z",
+      "url": "https://www.adzuna.in/details/5973692224?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5994949130",
+      "title": "Salesforce Business Analyst",
+      "company": "66degrees",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-09T01:37:04Z",
+      "url": "https://www.adzuna.in/details/5994949130?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5989213908",
+      "title": "Principal Business Analyst",
+      "company": "Kroger Capability Center",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-04T12:38:37Z",
+      "url": "https://www.adzuna.in/details/5989213908?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5970550456",
+      "title": "Finance Business Analyst",
+      "company": "eBay",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-18T22:25:26Z",
+      "url": "https://www.adzuna.in/details/5970550456?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5986482253",
+      "title": "Senior Business Analyst",
+      "company": "Finastra Technology",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-02T22:29:48Z",
+      "url": "https://www.adzuna.in/details/5986482253?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5992087968",
+      "title": "Manager - Business Analyst",
+      "company": "RTX Corporation",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-06T12:44:13Z",
+      "url": "https://www.adzuna.in/details/5992087968?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5966625143",
+      "title": "Finance Business Analyst",
+      "company": "NetApp",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-15T12:34:07Z",
+      "url": "https://www.adzuna.in/details/5966625143?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5980457177",
+      "title": "Lead Business Analyst",
+      "company": "Ferguson",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-27T12:37:00Z",
+      "url": "https://www.adzuna.in/details/5980457177?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5986470874",
+      "title": "Sales Business Analyst",
+      "company": "Dozee",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-02T22:14:47Z",
+      "url": "https://www.adzuna.in/details/5986470874?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5979852918",
+      "title": "Business Analyst Intern",
+      "company": "Us 21K School",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-26T22:13:03Z",
+      "url": "https://www.adzuna.in/details/5979852918?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5986069907",
+      "title": "BUSINESS ANALYST L5",
+      "company": "Wipro",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-02T17:33:39Z",
+      "url": "https://www.adzuna.in/details/5986069907?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5987462770",
+      "title": "HR Business Analyst",
+      "company": "ThermoFisher Scientific",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-03T12:44:00Z",
+      "url": "https://www.adzuna.in/details/5987462770?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5997830258",
+      "title": "Analysis-Business Analyst",
+      "company": "Endava",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-10T18:22:27Z",
+      "url": "https://www.adzuna.in/details/5997830258?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5975006996",
+      "title": "SENIOR BUSINESS ANALYST - Business Analysis",
+      "company": "Happiest Minds Technologies",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-22T18:19:05Z",
+      "url": "https://www.adzuna.in/details/5975006996?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5988869493",
+      "title": "Senior MuleSoft Business Analyst",
+      "company": "Smiths Detection",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-04T07:24:42Z",
+      "url": "https://www.adzuna.in/details/5988869493?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5979215123",
+      "title": "Associate Business Analyst / Business Analyst - Production Planning JL5 & JL6",
+      "company": "People First Consultants",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-26T12:26:18Z",
+      "url": "https://www.adzuna.in/details/5979215123?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "6001462765",
+      "title": "Technology Business Analyst, VP",
+      "company": "Natwest Group",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-12T22:35:22Z",
+      "url": "https://www.adzuna.in/details/6001462765?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5994826359",
+      "title": "Advanced Business Analyst I",
+      "company": "Novo Nordisk",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-08T22:51:56Z",
+      "url": "https://www.adzuna.in/details/5994826359?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5967713182",
+      "title": "Business Analyst PMO_105931",
+      "company": "MyCareernet",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-16T18:13:33Z",
+      "url": "https://www.adzuna.in/details/5967713182?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5989213693",
+      "title": "Lead Business Analyst I",
+      "company": "Kroger Capability Center",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-04T12:38:35Z",
+      "url": "https://www.adzuna.in/details/5989213693?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "6002221261",
+      "title": "Senior IT Business Analyst",
+      "company": "Zimmer Biomet",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-13T12:49:25Z",
+      "url": "https://www.adzuna.in/details/6002221261?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5978008481",
+      "title": "Lead Business Analyst II",
+      "company": "Kroger Capability Center",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-25T12:34:54Z",
+      "url": "https://www.adzuna.in/details/5978008481?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5964755241",
+      "title": "JBPIND - Business Analyst - Manufacturing",
+      "company": "JB Pointdexter",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-13T22:02:20Z",
+      "url": "https://www.adzuna.in/details/5964755241?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5984617191",
+      "title": "Manager - Business Analyst Tax",
+      "company": "HSBC",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-01T18:25:16Z",
+      "url": "https://www.adzuna.in/details/5984617191?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5991338160",
+      "title": "Business Analyst - Application Support",
+      "company": "Duck Creek Technologies",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-05T22:25:03Z",
+      "url": "https://www.adzuna.in/details/5991338160?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5990726055",
+      "title": "Lead IT Business Analyst",
+      "company": "CDM Smith",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-05T12:42:09Z",
+      "url": "https://www.adzuna.in/details/5990726055?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5989789477",
+      "title": "Sr.Associate, Business Analyst",
+      "company": "Revantage",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-04T22:12:22Z",
+      "url": "https://www.adzuna.in/details/5989789477?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5995405661",
+      "title": "Regulatory and Clinical Business Analyst",
+      "company": "Infosys Limited",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-09T09:44:57Z",
+      "url": "https://www.adzuna.in/details/5995405661?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5996261683",
+      "title": "Business Analyst - Assistant Manager",
+      "company": "State Street",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-09T22:21:21Z",
+      "url": "https://www.adzuna.in/details/5996261683?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5988099632",
+      "title": ".NET Developer with Business Analyst Exp",
+      "company": "Eurofins GSC IT DC",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-03T19:18:39Z",
+      "url": "https://www.adzuna.in/details/5988099632?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "6000046221",
+      "title": "Business Analyst - Risk Management & GRC",
+      "company": "VDart Software Services Pvt. Ltd.",
+      "location": "Richmond Town, Bangalore",
+      "posted": "2026-12-12T00:32:34Z",
+      "url": "https://www.adzuna.in/details/6000046221?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "6000046227",
+      "title": "Business Analyst (Counterparty Credit Risk)",
+      "company": "VDart Software Services Pvt. Ltd.",
+      "location": "Richmond Town, Bangalore",
+      "posted": "2026-12-12T00:32:35Z",
+      "url": "https://www.adzuna.in/details/6000046227?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5988099711",
+      "title": "Business Analyst / Project Manager | Bangalore",
+      "company": "Colliers",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-03T19:18:40Z",
+      "url": "https://www.adzuna.in/details/5988099711?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5994799297",
+      "title": "Business Analyst, AVP Regulatory Operations",
+      "company": "Natwest Group",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-08T22:21:56Z",
+      "url": "https://www.adzuna.in/details/5994799297?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5972598232",
+      "title": "Senior Business Analyst - Customer Service",
+      "company": "Nestle",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-20T12:38:06Z",
+      "url": "https://www.adzuna.in/details/5972598232?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "6001458545",
+      "title": "Business Analyst | Bangalore | Paytm Money",
+      "company": "Paytm",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-12T22:30:43Z",
+      "url": "https://www.adzuna.in/details/6001458545?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5971213968",
+      "title": "Digital Lead Engineer - Business Analyst",
+      "company": "Waters",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-19T12:26:00Z",
+      "url": "https://www.adzuna.in/details/5971213968?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5990725336",
+      "title": "Business Analyst II, Account Integrity",
+      "company": "Amazon",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-05T12:41:46Z",
+      "url": "https://www.adzuna.in/details/5990725336?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5988623154",
+      "title": "Business Analyst - PMO and Project Coordination, AS",
+      "company": "Deutsche Bank",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-04T03:19:58Z",
+      "url": "https://www.adzuna.in/details/5988623154?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5989808804",
+      "title": "Lead Business Analyst - Money Movement",
+      "company": "Q2 Software",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-04T22:26:23Z",
+      "url": "https://www.adzuna.in/details/5989808804?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5985833673",
+      "title": "Senior Business Analyst - Cigna Healthcare",
+      "company": "The Cigna Group",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-02T12:45:09Z",
+      "url": "https://www.adzuna.in/details/5985833673?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5984590352",
+      "title": "Business Analyst II, Account Integrity",
+      "company": "ADCI - Karnataka",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-01T18:11:38Z",
+      "url": "https://www.adzuna.in/details/5984590352?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5991932967",
+      "title": "Business Analyst/BSA/Process Analyst",
+      "company": "ascendion",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-06T09:44:43Z",
+      "url": "https://www.adzuna.in/details/5991932967?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "6002218535",
+      "title": "Business Analyst Support, ROW AOP",
+      "company": "Amazon",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-13T12:44:57Z",
+      "url": "https://www.adzuna.in/details/6002218535?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5981042737",
+      "title": "Senior Salesforce Business Analyst (CRM Analytics)",
+      "company": "Vrinda International",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-28T00:51:32Z",
+      "url": "https://www.adzuna.in/details/5981042737?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": true
+    },
+    {
+      "id": "5976847007",
+      "title": "Business Analyst – OTC Derivatives / Risk & PnL",
+      "company": "People First Consultants",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-24T12:24:30Z",
+      "url": "https://www.adzuna.in/details/5976847007?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5979237377",
+      "title": "Senior Business Analyst - Markets and Securities Services",
+      "company": "HSBC",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-26T12:41:55Z",
+      "url": "https://www.adzuna.in/details/5979237377?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5989225269",
+      "title": "Sr Business Analyst, Digital Product Management",
+      "company": "J&J Family of Companies",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-04T12:44:36Z",
+      "url": "https://www.adzuna.in/details/5989225269?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5989806387",
+      "title": "Sr Business Analyst, Digital Product Management",
+      "company": "Johnson & Johnson",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-04T22:23:57Z",
+      "url": "https://www.adzuna.in/details/5989806387?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5989824958",
+      "title": "Advanced Business Analyst I- ServiceNow IRM",
+      "company": "Novo Nordisk",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-04T22:47:11Z",
+      "url": "https://www.adzuna.in/details/5989824958?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5964003925",
+      "title": "Senior Business Analyst — Broadband & CPE Platform",
+      "company": "Tata Elxsi Limited",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-13T09:35:10Z",
+      "url": "https://www.adzuna.in/details/5964003925?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5989202088",
+      "title": "Sr. Business Analyst, Strategic Initiatives - India",
+      "company": "Herbalife",
+      "location": "J P Nagar, Bangalore",
+      "posted": "2026-12-04T12:34:02Z",
+      "url": "https://www.adzuna.in/details/5989202088?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5976847008",
+      "title": "Business Analyst – OTC & Repo Margining / Collateral Management",
+      "company": "People First Consultants",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-24T12:24:30Z",
+      "url": "https://www.adzuna.in/details/5976847008?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5973100367",
+      "title": "Founder's Office - Assistant to Chairman - Business Analyst, Bengaluru",
+      "company": "AALUCKS Talent Pro",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-20T22:26:34Z",
+      "url": "https://www.adzuna.in/details/5973100367?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": true
+    },
+    {
+      "id": "5988276692",
+      "title": "IT Business Analyst – Unified Software Financial Governance",
+      "company": "Gilead Sciences",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-03T22:15:25Z",
+      "url": "https://www.adzuna.in/details/5988276692?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "6000607337",
+      "title": "Business System Analyst",
+      "company": "ascendion",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-12T09:54:57Z",
+      "url": "https://www.adzuna.in/details/6000607337?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5988269070",
+      "title": "Business Management-Analyst",
+      "company": "JPMorganChase",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-03T22:11:56Z",
+      "url": "https://www.adzuna.in/details/5988269070?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5971227624",
+      "title": "Business Operations Analyst",
+      "company": "Arrow Electronics",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-19T12:38:25Z",
+      "url": "https://www.adzuna.in/details/5971227624?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5981466151",
+      "title": "Business Systems Analyst",
+      "company": "NetApp",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-28T12:41:28Z",
+      "url": "https://www.adzuna.in/details/5981466151?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5973111595",
+      "title": "Business Finance Analyst",
+      "company": "Turno",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-20T22:34:59Z",
+      "url": "https://www.adzuna.in/details/5973111595?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5995668022",
+      "title": "Business Systems Analyst",
+      "company": "SanDisk",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-09T12:45:58Z",
+      "url": "https://www.adzuna.in/details/5995668022?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5995667921",
+      "title": "Business System Analyst",
+      "company": "IQVIA",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-09T12:45:50Z",
+      "url": "https://www.adzuna.in/details/5995667921?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5964194640",
+      "title": "Business Analyst, RBS ARTS (Automation Reporting and Tech Sciences)",
+      "company": "Amazon",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-13T12:29:14Z",
+      "url": "https://www.adzuna.in/details/5964194640?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5994907451",
+      "title": "Facets Configuration Developer / Facets Business Analyst - Pan India - Hybrid",
+      "company": "Trigent Software Private Limited",
+      "location": "Cahmrajendrapet, Bangalore",
+      "posted": "2026-12-09T00:29:19Z",
+      "url": "https://www.adzuna.in/details/5994907451?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": true
+    },
+    {
+      "id": "5974345927",
+      "title": "Principal I, IT Business Systems Analysis (Lead Business Analyst)",
+      "company": "Alcon Research",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-11-21T22:26:48Z",
+      "url": "https://www.adzuna.in/details/5974345927?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    },
+    {
+      "id": "5995666742",
+      "title": "Data Analytics Sales Specialist, Google Cloud",
+      "company": "Google",
+      "location": "Bangalore, Karnataka",
+      "posted": "2026-12-09T12:44:28Z",
+      "url": "https://www.adzuna.in/details/5995666742?utm_medium=api&utm_source=0ef72d5b",
+      "salary_disclosed": false
+    }
+  ],
+  "narrative_source": "llm"
+}

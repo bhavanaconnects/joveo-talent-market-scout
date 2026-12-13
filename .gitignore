@@ -1,0 +1,36 @@
+# Secrets
+.env
+*.pem
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# Local data
+outputs/
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+data/*.db
+
+# Confidential assessment document must never be committed
+Joveo_Talent_Agent_Assessment.pdf
+*Assessment*.pdf
+
+# Build output
+build/
+dist/
+
+# Protect all environment files
+.env.*
+!.env.example
+
+# Additional local files
+*.db
+*.sqlite
+*.sqlite3
+*.log
+logs/

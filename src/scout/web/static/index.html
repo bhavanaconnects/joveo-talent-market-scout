@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1230">
+<title>JOVEO Talent Market Scout</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M9 22l5-12 4 8 5-8' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header class="topbar">
+  <button id="menu-btn" class="icon-btn" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <span class="logo"><i class="logo-mark"></i><span class="logo-text">JOVEO</span></span>
+</header>
+<div id="scrim" class="scrim"></div>
+<aside id="sidebar" class="sidebar">
+  <div class="brand">
+    <i class="logo-mark"></i>
+    <div><b>JOVEO</b><small>Talent Market Scout</small></div>
+  </div>
+  <nav id="nav" aria-label="Main"></nav>
+  <p class="side-note">Searches and reports are saved on this machine.</p>
+</aside>
+<div id="toasts" role="status" aria-live="polite"></div>
+<main id="view" tabindex="-1"></main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
