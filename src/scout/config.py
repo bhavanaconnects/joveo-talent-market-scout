@@ -58,11 +58,10 @@ class Settings(BaseSettings):
     memory_db_path: str = "data/memory.sqlite"
 
     # Web server. Local default is loopback only. For a public deployment set WEB_HOST=0.0.0.0,
-    # ALLOWED_HOSTS to your domain(s) and ACCESS_TOKEN (the server refuses to start without one).
+    # ALLOWED_HOSTS to your domain(s).
     web_host: str = "127.0.0.1"
     port: int = 8000  # read from the PORT variable that most hosting platforms provide
     allowed_hosts: str = "127.0.0.1,localhost"  # comma separated; "*.onrender.com" style wildcards work
-    access_token: SecretStr = SecretStr("")  # when set, every page and API call needs it (HTTP Basic password)
 
     # Logging
     log_level: str = "INFO"
