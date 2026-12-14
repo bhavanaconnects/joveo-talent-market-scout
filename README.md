@@ -104,8 +104,8 @@ Failed, errored and interrupted runs can be removed with the "Clear failed runs"
 `POST /api/runs/clear-failed`. A single run is removed with `DELETE /api/runs/{id}`. Finished reports, runs that are
 waiting for an answer and rejected plans are kept.
 
-Locally the server only listens on 127.0.0.1 and needs no password. To put it on a network, set `ACCESS_TOKEN`.
-The server will not start on a public address without one.
+Locally the server only listens on 127.0.0.1. The site has no password, so anyone who can reach a public
+deployment can run searches on your API quota.
 
 ## Deployment
 
@@ -119,5 +119,5 @@ the free-plan limits and a checklist to go through before pushing.
 - Every batch is an LLM call. If a free quota runs out, the built-in skill list is used instead.
 - Seniority and work mode are read from keywords, so they are approximate.
 - The hiring outlook only reflects demand. Candidate supply can't be seen from job adverts.
-- One server process and one shared access token, no per-user logins.
+- One server process and no logins.
 - On a free cloud host the filesystem is wiped on restart, so saved runs and preferences are lost.

@@ -29,7 +29,7 @@ A SQLite checkpointer stores the paused state, so runs resume even after a resta
 - **No currency conversion:** if the requested currency differs from the market's, the brief reports the market's and says so.
 - **Run-to-run variation:** skill extraction depends on which model answered (Gemini, Ollama or the curated list).
 - **Mostly tested with fakes:** a scripted LLM and a fake jobs API; real-model behaviour is checked only by the sample runs.
-- **Small deployment:** one process and one shared token; on a free host, saved runs vanish on restart.
+- **Small deployment:** one process and no logins; on a free host, saved runs vanish on restart.
 
 Handled edge cases: more than 200 postings (parallel batches), very few postings (broaden twice, then say so), missing or mixed salary data (disclosed and predicted pay kept apart, missing stays `None`), API rate limits and errors (retries with backoff, reported in run notes), malformed LLM output (Pydantic validation, repair prompts, fallback model).
 
@@ -39,4 +39,4 @@ Handled edge cases: more than 200 postings (parallel batches), very few postings
 2. A hand-labelled set of postings to measure skill-extraction accuracy and tune prompts.
 3. More data sources to approximate candidate supply, plus dated exchange rates for conversion.
 4. Outlook thresholds calibrated against real recruitment outcomes.
-5. Per-user login instead of a shared token, and streaming progress in the interface.
+5. Per-user login, and streaming progress in the interface.
