@@ -1,23 +1,4 @@
-"""Reliable structured output from a (possibly small or flaky) LLM.
-
-``invoke_structured`` asks the model for a Pydantic schema and handles the
-failure modes we actually see:
-  * malformed / schema-invalid output  -> retry with a repair hint
-  * empty (None) result                -> counts as a failure
-  * per-minute rate limit (429)        -> wait (server-suggested delay if given), then retry
-  * per-DAY quota exhausted            -> do not retry; switch to the fallback model at once
-  * 503 / timeout                      -> wait and retry (transient; no repair prompt)
-  * primary still failing              -> fallback model (Ollama) generates the answer instead
-  * both models fail                   -> give up
-
-When a fallback exists, a primary that is out of quota or repeatedly unavailable is
-remembered (``LLMHealth``) so the following calls go straight to the fallback instead of
-re-trying a dead service, and the primary is tried again automatically once the
-cool-down has passed ("switch back").
-
-It never raises: callers get ``value=None`` plus human-readable notes and decide
-on a deterministic fallback. Notes end up in the report's run notes.
-"""
+"""Reliable structured output from a (possibly small or flaky) LLM."""
 from __future__ import annotations
 
 import logging

@@ -1,4 +1,4 @@
-"""Phase 5: brief assembly, JSON validity, Markdown rendering and export."""
+"""brief assembly, JSON validity, Markdown rendering and export."""
 import json
 from types import SimpleNamespace
 

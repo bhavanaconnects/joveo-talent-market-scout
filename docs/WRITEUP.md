@@ -1,43 +1,42 @@
-# Talent Market Scout Agent
-### Technical Architecture & Design
+# Talent Market Scout Agent: Write-up
 
-**1. Architecture**
+A human-in-the-loop agent built with Python, LangGraph and LangChain. It turns a hiring request into an evidence-backed talent market brief from real Adzuna job postings.
 
-The Talent Market Scout is a human-in-the-loop AI agent built using Python, LangGraph and LangChain. It transforms a hiring request into an evidence-backed talent market brief using real job postings from the Adzuna API.
+## 1. Architecture
 
-The application uses LangGraph's `StateGraph` with a typed `ScoutState` (`TypedDict`) to manage the complete workflow. The state maintains the hiring request, clarification responses, search plan, fetched postings, analysis results, statistics, final brief and execution notes. JSON-serializable state fields and reducers support reliable checkpointing and updates across graph nodes.
+One `StateGraph` over a typed `ScoutState` (`TypedDict`). The state holds the request, clarification answers, search plan, postings, batch results, statistics, the brief and run notes. All of it is JSON-serialisable, so checkpoints survive restarts; fields several nodes add to (`clarifications`, `batch_results`, `run_notes`) use reducers.
 
-The workflow consists of request intake, ambiguity assessment, clarification, search planning, plan approval, posting retrieval, relevance filtering, search broadening, market analysis and report generation. Conditional edges control routing decisions, keeping workflow logic separate from individual node operations.
+Flow: `intake -> assess_request -> (ask_user -> merge_answers -> assess_request) | plan_search -> approve_plan -> fetch_postings -> filter_postings -> (broaden_search, max 2 times) -> analyze_batch (parallel, via Send) -> analyze_market -> write_brief`. Routing lives in conditional edges, not inside nodes. The Adzuna API is a LangChain `@tool` bound to the model, which chooses queries and title variants; the code enforces the approved location and caps the calls.
 
-The Adzuna API is exposed through a LangChain `@tool`, allowing the model to select search queries and title variations. Python handles API validation, deduplication, relevance filtering and statistical calculations. The final report is validated using Pydantic models and generated in both JSON and Markdown formats.
+**Key decision: computation is separate from interpretation.** Python calculates every number (counts, salary statistics, employer and skill frequencies, confidence, outlook). The LLM only judges and words things: is the request ambiguous, which titles to search, which skills a batch mentions, and the narrative. Each insight lists the postings behind it, so every figure traces back to real postings. The brief is validated with Pydantic and written as JSON and Markdown.
 
-A key architectural decision is separating computation from interpretation: Python calculates all numerical metrics, including posting counts, salary statistics, employer frequencies and skill frequencies. The LLM interprets the evidence and generates narrative insights rather than inventing figures.
+**Long-term memory (bonus):** a LangGraph `Store` remembers the currency, work mode and experience level the user types and reuses them on later requests. The run notes always say when a saved value was used.
 
-**2. Human-in-the-Loop Design**
+## 2. Human-in-the-loop
 
-The agent implements two human approval points using LangGraph's `interrupt()` and `Command(resume=...)`.
+Two pauses, both with `interrupt()` and resumed by `Command(resume=...)` on the same `thread_id`:
+- **Clarification:** for an ambiguous request ("Engineer", "Texas") it asks 1-3 questions, merges the answers and continues. A clear request skips the pause.
+- **Plan approval:** the user approves, edits or rejects the search plan before anything is fetched.
 
-- **Clarification:** When a hiring request is ambiguous, the agent pauses and asks 1–3 targeted questions. User responses are merged into the graph state, and the workflow resumes from the same checkpoint.
-- **Search plan approval:** Before fetching job postings, the agent presents the proposed search plan for approval, editing or rejection.
+A SQLite checkpointer stores the paused state, so runs resume even after a restart. On resume LangGraph re-runs the paused node from its top, so nothing before `interrupt()` has side effects. Loops are bounded: 2 clarification rounds, 3 plan attempts, 2 search retries. A blank answer is not asked again; the agent proceeds with the request as submitted and records that assumption.
 
-A SQLite checkpointer preserves execution state across pauses and application restarts using thread-based execution. Clarification and plan retries are bounded to prevent indefinite loops.
+## 3. Failure modes (what it gets wrong, and why)
 
-**3. Reliability and Failure Handling**
+- **Skills are understated:** Adzuna returns short description excerpts, not full postings.
+- **Pay rests on few postings:** few adverts disclose salary. Confidence drops for small samples, but a median from a handful is still weak.
+- **The outlook measures demand only:** adverts say nothing about candidate supply or time-to-hire. The label is a heuristic I chose, not a measured outcome.
+- **Relevance is keyword-based:** borderline titles can be wrongly kept or dropped; seniority and work mode are read from keywords too.
+- **No currency conversion:** if the requested currency differs from the market's, the brief reports the market's and says so.
+- **Run-to-run variation:** skill extraction depends on which model answered (Gemini, Ollama or the curated list).
+- **Mostly tested with fakes:** a scripted LLM and a fake jobs API; real-model behaviour is checked only by the sample runs.
+- **Small deployment:** one process and one shared token; on a free host, saved runs vanish on restart.
 
-The system incorporates safeguards for incomplete requests, duplicate postings, insufficient search results, missing salary information, API rate limits, network failures and malformed LLM responses.
+Handled edge cases: more than 200 postings (parallel batches), very few postings (broaden twice, then say so), missing or mixed salary data (disclosed and predicted pay kept apart, missing stays `None`), API rate limits and errors (retries with backoff, reported in run notes), malformed LLM output (Pydantic validation, repair prompts, fallback model).
 
-Search broadening is limited to two retries. When more than 200 postings are available, LangGraph's `Send` API distributes analysis across parallel batches. Results are subsequently merged and validated.
+## 4. What I would build next
 
-Gemini is configured as the primary LLM, with local Ollama as a fallback. Pydantic validation, retry mechanisms and structured repair prompts improve output reliability.
-
-The system also distinguishes disclosed salaries from API-predicted estimates. Missing values remain `None` rather than being represented as zero.
-
-**4. Limitations and Future Improvements**
-
-The current implementation has several limitations. Adzuna descriptions are often short, which can lead to understated skill frequencies. Salary insights may rely on a limited number of disclosed salaries. Hiring outlook is based on demand-side indicators rather than actual candidate supply or time-to-hire data. Skill extraction can also vary depending on the model available.
-
-With additional development time, I would introduce additional job data sources, improve skill-extraction accuracy using labelled datasets, calibrate hiring-outlook thresholds against real recruitment outcomes, and strengthen deployment through persistent cloud storage and individual user authentication.
-
-**Conclusion**
-
-The project demonstrates an end-to-end agentic workflow that combines autonomous planning, real-world data retrieval, human oversight and evidence-based reporting. Its design prioritizes traceability, controlled execution, structured outputs and reliable decision support for recruitment workflows.
+1. A Postgres checkpointer and store, so a deployed instance keeps runs and preferences.
+2. A hand-labelled set of postings to measure skill-extraction accuracy and tune prompts.
+3. More data sources to approximate candidate supply, plus dated exchange rates for conversion.
+4. Outlook thresholds calibrated against real recruitment outcomes.
+5. Per-user login instead of a shared token, and streaming progress in the interface.

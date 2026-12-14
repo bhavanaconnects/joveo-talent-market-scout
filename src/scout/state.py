@@ -1,14 +1,4 @@
-"""Typed LangGraph state.
-
-Design decision: the state holds only JSON-serialisable data (dicts, lists,
-strings, numbers). Pydantic models are used *inside* nodes for validation and
-converted with ``model_dump(mode="json")`` before being written to state. This
-keeps checkpoints (SQLite) portable and avoids serializer allow-list problems
-when the app restarts between a pause and a resume.
-
-Fields marked with a reducer (``Annotated[..., operator.add]``) are appended to
-instead of overwritten, so several nodes can contribute run notes.
-"""
+"""Typed LangGraph state."""
 from __future__ import annotations
 
 import operator
@@ -16,7 +6,7 @@ from typing import Annotated, Any, Dict, List, TypedDict
 
 
 class ScoutState(TypedDict, total=False):
-    # --- Intake and clarification (human-in-the-loop) ---
+    # intake and clarification (human-in-the-loop)
     request: Dict[str, Any]  # HiringRequest as dict
     needs_clarification: bool
     clarification_questions: List[str]
@@ -24,7 +14,7 @@ class ScoutState(TypedDict, total=False):
     clarification_rounds: int  # cap so we never loop forever on vague answers
     answers_unusable: bool  # the latest round was answered with nothing at all (blank / punctuation only)
 
-    # --- Search planning and fetching ---
+    # search planning and fetching
     search_plan: Dict[str, Any]  # SearchPlan as dict
     plan_approved: bool
     plan_decision: str  # "approve" | "retry" (invalid reply, ask again) | "reject"
@@ -38,12 +28,12 @@ class ScoutState(TypedDict, total=False):
     fetch_info: Dict[str, Any]  # totals, duplicates removed, warnings
     search_sufficient: bool
 
-    # --- Analysis ---
+    # analysis
     batch_results: Annotated[List[Dict[str, Any]], operator.add]  # {batch, ok, skills} per LLM batch
     stats: Dict[str, Any]  # all deterministic numbers (salary, skills, employers)
 
-    # --- Output ---
-    brief: Dict[str, Any]  # MarketBrief as dict (Phase 5)
+    # output
+    brief: Dict[str, Any]  # MarketBrief as a dict
     brief_markdown: str  # the same brief rendered as Markdown
     brief_source: str  # how the prose was written: "llm" | "mixed" | "fallback"
     run_notes: Annotated[List[str], operator.add]

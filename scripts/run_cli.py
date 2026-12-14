@@ -42,7 +42,7 @@ def ask_plan_decision(plan, error=None):
 
 
 def print_debug(v):
-    """The Phase 1-4 diagnostic printout (unchanged)."""
+    """Print the diagnostic summary of a run."""
     print("\n=== RESULT ===")
     print("status:", v.get("status"))
     print("request:", v.get("request"))

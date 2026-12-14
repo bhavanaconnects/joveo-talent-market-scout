@@ -1,8 +1,4 @@
-"""Step 4: LLM skill extraction in batches, verified and merged by Python.
-
-The LLM only proposes skill names. A name is kept only if that posting's text supports it,
-so every count still traces back to real adverts.
-"""
+"""Step 4: LLM skill extraction in batches, verified and merged by Python."""
 from __future__ import annotations
 
 import json

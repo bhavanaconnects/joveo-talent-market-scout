@@ -1,15 +1,4 @@
-"""Salary statistics (pure Python, deterministic).
-
-Pipeline per posting:  JobPosting -> normalize_posting_salary (annual figure, or
-None if missing/predicted) -> one annual midpoint per posting -> statistics.
-
-Rules enforced here:
-  * Missing and API-predicted salaries are EXCLUDED from every statistic.
-  * Predicted salaries are never counted as "disclosed".
-  * One currency per call: postings come from a single Adzuna country, and the
-    function refuses to run without a currency instead of guessing.
-  * Outliers are flagged and reported, never silently dropped.
-"""
+"""Salary statistics (pure Python, deterministic)."""
 from __future__ import annotations
 
 import math
@@ -26,11 +15,7 @@ OUTLIER_FENCE = 1.5  # Tukey: beyond 1.5 x IQR from the quartiles
 
 
 def percentile(sorted_values: Sequence[float], p: float) -> float:
-    """p-th percentile (0-100) by linear interpolation between closest ranks.
-
-    This is "type 7": the default of numpy and of Excel's PERCENTILE.INC, so the
-    numbers can be cross-checked in a spreadsheet. Input must be sorted.
-    """
+    """p-th percentile (0-100) by linear interpolation between closest ranks."""
     if not sorted_values:
         raise ValueError("percentile of an empty sequence")
     if not 0 <= p <= 100:

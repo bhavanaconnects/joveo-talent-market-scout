@@ -1,25 +1,4 @@
-"""Hiring outlook: exactly one of Favourable / Competitive / Hard to fill.
-
-HONEST FRAMING: job postings show DEMAND. Candidate SUPPLY is not observable from
-this data, so the outlook is a transparent heuristic, not a measurement. To avoid
-the lazy "many postings = hard to hire" shortcut it combines independent signals
-(each with its own threshold and evidence sentence) and enforces one hard rule:
-
-    "Hard to fill" requires at least TWO signals other than raw posting volume.
-
-Signals (higher points = harder to hire), 9 points maximum:
-  1. demand_volume        0-2  how many relevant postings exist
-  2. demand_momentum      0-2  are postings skewed to the last 7 days vs an even spread?
-  3. experience_scarcity  0-2  share of senior / lead / management titles
-  4. skill_load           0-2  median number of distinct skills a posting asks for
-                               (SKIPPED when descriptions are short excerpts: a low count would
-                               then measure truncation, not what employers require)
-  5. reposting            0-1  share of fetched postings that were duplicates (re-listed ads)
-
-Label = score / max_available_score:  <=0.25 Favourable, <=0.55 Competitive, else Hard to fill.
-With fewer than 2 usable signals there is not enough evidence: the label defaults to
-"Competitive" and ``insufficient_evidence`` is set so no one mistakes it for a finding.
-"""
+"""Hiring outlook: exactly one of Favourable / Competitive / Hard to fill."""
 from __future__ import annotations
 
 from typing import List, Optional

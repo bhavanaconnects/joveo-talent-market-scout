@@ -1,10 +1,4 @@
-"""Market-demand statistics: titles, seniority, work mode, locations, recency.
-
-Everything here is keyword/date counting. Seniority (from title words) and work mode
-(from text keywords) are APPROXIMATIONS and are labelled as such in the report;
-Adzuna has no experience-level or remote filter, so these mixes are how the
-requested experience level / work mode are made visible instead.
-"""
+"""Market-demand statistics: titles, seniority, work mode, locations, recency."""
 from __future__ import annotations
 
 import re

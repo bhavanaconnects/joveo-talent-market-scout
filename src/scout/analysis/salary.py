@@ -1,14 +1,4 @@
-"""Salary normalisation (pure Python, deterministic).
-
-Problem: postings mix hourly, monthly and annual figures, and the API gives no
-period field. We infer the period from the magnitude of the number, convert
-everything to an ANNUAL figure, and flag every inferred conversion so it can be
-reported in the brief's run notes.
-
-IMPORTANT: the thresholds below are heuristics (assumptions), not market
-statistics. They only decide *which period a number is written in*. They are
-documented as a known limitation in the write-up.
-"""
+"""Salary normalisation (pure Python, deterministic)."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -60,11 +50,7 @@ def infer_period(value: float, currency: str) -> str:
 def normalize_posting_salary(
     posting: JobPosting, currency: str
 ) -> Optional[NormalizedSalary]:
-    """Return an annualised salary, or None if the posting has no real salary.
-
-    ``None`` means *missing* (no figure, or an API-predicted one), which is
-    different from a salary of zero.
-    """
+    """Return an annualised salary, or None if the posting has no real salary."""
     if not posting.has_disclosed_salary:
         return None
 

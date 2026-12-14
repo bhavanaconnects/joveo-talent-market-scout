@@ -1,10 +1,4 @@
-"""Turn MarketStats into evidence-backed insights (pure Python, no LLM).
-
-Each insight sentence is built from the statistics, and the ids of the postings
-behind it are recomputed from the postings themselves. If the recomputed count
-does not equal the figure in MarketStats the insight is flagged ``traceable=False``
-(a self-check that catches drift between the two code paths).
-"""
+"""Turn MarketStats into evidence-backed insights (pure Python, no LLM)."""
 from __future__ import annotations
 
 from datetime import timezone
@@ -83,7 +77,7 @@ def build_insights(stats: MarketStats, postings: Sequence[JobPosting],
         out.append(_outlook_insight(stats, all_ids))
         return out
 
-    # ---- recency
+    # recency
     rec = stats.overview.recent
     if rec.dated_postings:
         ids7 = _ids(postings, lambda p: (_age_days(p, stats.generated_at) is not None
@@ -96,7 +90,7 @@ def build_insights(stats: MarketStats, postings: Sequence[JobPosting],
                             rec.dated_postings, ids7, ["overview.recent.last_7_days", "overview.recent.median_age_days"],
                             traceable=(len(ids7) == rec.last_7_days)))
 
-    # ---- compensation and transparency
+    # compensation and transparency
     sal = stats.salary
     if sal is not None:
         disclosed_ids = _ids(postings, lambda p: normalize_posting_salary(p, sal.currency) is not None)
@@ -121,7 +115,7 @@ def build_insights(stats: MarketStats, postings: Sequence[JobPosting],
                             sal.total_postings, disclosed_ids,
                             ["salary.disclosure_pct", "salary.disclosed_count"], traceable=ok))
 
-    # ---- skills
+    # skills
     sk = stats.skills
     if sk.postings_analyzed:
         readable = [p for p in postings if p.description and p.description.strip()]
@@ -144,7 +138,7 @@ def build_insights(stats: MarketStats, postings: Sequence[JobPosting],
                             union, ["skills.technical", "skills.professional", "skills.postings_analyzed"],
                             traceable=ok, by_item=by_item))
 
-    # ---- employers
+    # employers
     em = stats.employers
     if em.named_postings and em.top:
         top = em.top[:5]
@@ -160,7 +154,7 @@ def build_insights(stats: MarketStats, postings: Sequence[JobPosting],
                             em.named_postings, union, ["employers.top", "employers.unique_employers"],
                             traceable=ok, by_item=by_item))
 
-    # ---- seniority (inferred from title words: an approximation, so capped at Medium)
+    # seniority (inferred from title words: an approximation, so capped at Medium)
     mix = {i.name: i for i in stats.overview.seniority_mix}
     if mix:
         senior_ids = _ids(postings, lambda p: classify_seniority(p.title) in (SENIOR, MANAGEMENT))
@@ -172,7 +166,7 @@ def build_insights(stats: MarketStats, postings: Sequence[JobPosting],
                             n, senior_ids, ["overview.seniority_mix"], traceable=(len(senior_ids) == expected),
                             by_item={ENTRY: _ids(postings, lambda p: classify_seniority(p.title) == ENTRY)}))
 
-    # ---- work mode (keyword based: capped at Medium)
+    # work mode (keyword based: capped at Medium)
     stated = [i for i in stats.overview.work_mode_mix if i.name != "Not stated" and i.count]
     if stated:
         stated_ids = _ids(postings, lambda p: classify_work_mode(p) != "Not stated")

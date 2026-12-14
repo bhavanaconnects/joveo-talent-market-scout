@@ -1,10 +1,4 @@
-"""Skill extraction and ranking (pure Python, deterministic).
-
-Each skill is counted AT MOST ONCE per posting (a set of names per posting), then
-frequency and percentage are computed. The percentage denominator is the number of
-postings that actually have a description to read, so postings with no text do not
-silently drag every skill's percentage down.
-"""
+"""Skill extraction and ranking (pure Python, deterministic)."""
 from __future__ import annotations
 
 import re

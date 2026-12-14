@@ -1,4 +1,4 @@
-"""Phase 5 inside the real graph (scripted LLM, fake jobs API, no network)."""
+"""The brief step inside the real graph (scripted LLM, fake jobs API, no network)."""
 import statistics
 from datetime import datetime, timezone
 

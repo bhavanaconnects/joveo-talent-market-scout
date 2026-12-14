@@ -134,7 +134,7 @@ class RunService:
             raise NotFound("This run has no report.")
         return text
 
-    # ---- housekeeping -------------------------------------------------------
+    # housekeeping
     def delete(self, tid: str) -> None:
         """Remove one run and its checkpoints. A run that is working right now cannot be removed."""
         with self._lock:
@@ -156,7 +156,7 @@ class RunService:
                     continue
         return removed
 
-    # ---- long-term memory -----------------------------------------------------
+    # long-term memory
     def preferences(self) -> Dict[str, str]:
         return load_preferences(self.store, DEFAULT_USER)
 

@@ -20,7 +20,7 @@ class Thing(BaseModel):
     name: str
 
 
-# ---------------------------------------------------------------- classification
+# classification
 def test_classification():
     assert classify_llm_error(DAILY_ERR) == DAILY
     assert classify_llm_error(MINUTE_ERR) == RATE_LIMIT
@@ -57,7 +57,7 @@ def test_health_cooldown_expires():
     assert not h.primary_blocked  # re-probe the primary after the quota day may have reset
 
 
-# ------------------------------------------------------------- invoke_structured
+# invoke_structured
 def test_daily_quota_does_not_retry_goes_to_fallback_and_is_remembered():
     primary = FakeLLM({"Thing": [DAILY_ERR]})
     fallback = FakeLLM({"Thing": [Thing(name="local")]})
@@ -115,7 +115,7 @@ def test_503_is_retried_with_pause_and_no_repair_prompt():
     assert len(seen[1]) == len(seen[0])  # no "your reply was invalid" message was appended
 
 
-# -------------------------------------------------------------- tool-calling step
+# tool-calling step
 def deps(llm, fallback=None, **kw):
     s = Settings(_env_file=None, adzuna_app_id="a", adzuna_app_key="k")
     return nodes.Deps(llm=llm, settings=s, fallback_llm=fallback, sleep=kw.get("sleep", lambda x: None))

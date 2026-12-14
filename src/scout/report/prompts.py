@@ -1,4 +1,4 @@
-"""Prompt for the brief-writing step (kept apart from the Phase 1-4 prompts)."""
+"""Prompt for the brief-writing step."""
 
 NARRATIVE_SYSTEM = """You write the wording of a talent-market brief for a customer success manager. \
 You receive VERIFIED facts computed by code. You do not compute or estimate anything.

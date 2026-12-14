@@ -1,13 +1,4 @@
-"""Duplicate-posting detection (pure Python, deterministic).
-
-Two passes:
-  1. same API id            -> exact duplicate
-  2. same normalised (title, company, location) -> the same job listed twice
-     (when the company is unknown, a description prefix is added to the key so
-     unrelated jobs are not merged by accident)
-
-When two copies exist, the one with a real (non-predicted) salary is kept.
-"""
+"""Duplicate-posting detection (pure Python, deterministic)."""
 from __future__ import annotations
 
 import re

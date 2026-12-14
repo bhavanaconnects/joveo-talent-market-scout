@@ -1,11 +1,4 @@
-"""Pydantic result models for the market analysis.
-
-Rules baked into the types:
-  * Anything that may be unknown is ``Optional[...] = None`` -- never 0. A median
-    salary of ``None`` means "no data", which is different from a salary of 0.
-  * Every model is JSON-serialisable (``model_dump(mode="json")``) so the result
-    can live in the LangGraph state and be checkpointed to SQLite.
-"""
+"""Pydantic result models for the market analysis."""
 from __future__ import annotations
 
 from datetime import datetime
@@ -30,7 +23,7 @@ class CountItem(BaseModel):
     pct: float
 
 
-# ------------------------------------------------------------------- demand
+# demand
 class RecentActivity(BaseModel):
     dated_postings: int = 0
     undated_postings: int = 0
@@ -53,7 +46,7 @@ class MarketOverview(BaseModel):
     recent: RecentActivity = Field(default_factory=RecentActivity)
 
 
-# ------------------------------------------------------------------- salary
+# salary
 class SalaryStats(BaseModel):
     currency: str
     total_postings: int
@@ -74,7 +67,7 @@ class SalaryStats(BaseModel):
     notes: List[str] = Field(default_factory=list)
 
 
-# ------------------------------------------------------------------- skills
+# skills
 class SkillStat(BaseModel):
     name: str
     category: Literal["technical", "professional"]
@@ -92,7 +85,7 @@ class SkillsAnalysis(BaseModel):
     professional: List[SkillStat] = Field(default_factory=list)
 
 
-# ---------------------------------------------------------------- employers
+# employers
 class EmployerAnalysis(BaseModel):
     total_postings: int = 0
     named_postings: int = 0
@@ -102,7 +95,7 @@ class EmployerAnalysis(BaseModel):
     top5_share_pct: Optional[float] = None
 
 
-# ------------------------------------------------------------------ outlook
+# outlook
 class OutlookSignal(BaseModel):
     name: str
     points: int
@@ -130,7 +123,7 @@ class MarketConfidence(BaseModel):
     outlook: Confidence
 
 
-# --------------------------------------------------------------------- root
+# root
 class MarketStats(BaseModel):
     """Everything the report is built from. Produced only by Python code."""
 

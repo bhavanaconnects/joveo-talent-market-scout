@@ -1,9 +1,5 @@
-"""Graph nodes. Each node takes the state (and shared dependencies) and returns
-a PARTIAL state update. Routing decisions are NOT made here; they live in
-``graph.py`` as conditional edges.
-
-Division of labour: the LLM judges ambiguity, proposes plans and calls the
-search tool; plain Python validates, dedupes, filters and counts.
+"""
+Graph nodes. Each node takes the state (and shared dependencies) and returns a PARTIAL state update.
 """
 from __future__ import annotations
 
@@ -71,7 +67,7 @@ def _plan(state: Dict[str, Any]) -> SearchPlan:
     return SearchPlan.model_validate(state["search_plan"])
 
 
-# ------------------------------------------------------------------- intake
+# intake
 def intake(state: Dict[str, Any], deps: Deps, store: Any = None, user_id: str = DEFAULT_USER) -> Dict[str, Any]:
     notes: List[str] = []
     try:
@@ -101,7 +97,7 @@ def intake(state: Dict[str, Any], deps: Deps, store: Any = None, user_id: str = 
     }
 
 
-# ---------------------------------------------------------------- clarify
+# clarify
 def _generic_questions(missing: List[str]) -> List[str]:
     qs = {
         "role": "Which job role should I research (for example 'Data Analyst')?",
@@ -166,11 +162,7 @@ def assess_request(state: Dict[str, Any], deps: Deps) -> Dict[str, Any]:
 
 
 def _is_blank(answer: str) -> bool:
-    """True for an answer with no content at all (empty, whitespace or punctuation only).
-
-    Wording such as "any" or "whatever" is deliberately NOT treated as blank here: the LLM
-    judges those (see CLARITY_SYSTEM and MERGE_SYSTEM). A blank answer cannot be judged by anyone.
-    """
+    """True for an answer with no content at all (empty, whitespace or punctuation only)."""
     return not any(ch.isalnum() for ch in answer)
 
 
@@ -222,7 +214,7 @@ def merge_answers(state: Dict[str, Any], deps: Deps) -> Dict[str, Any]:
     return {"request": HiringRequest.model_validate(merged).model_dump(mode="json"), "run_notes": notes}
 
 
-# ------------------------------------------------------------------ planning
+# planning
 def plan_search(state: Dict[str, Any], deps: Deps) -> Dict[str, Any]:
     req = _request(state)
     notes: List[str] = []
@@ -298,16 +290,7 @@ def _clean_plan_edit(base: SearchPlan, edit: Dict[str, Any]) -> SearchPlan:
 
 
 def approve_plan(state: Dict[str, Any], deps: Deps) -> Dict[str, Any]:
-    """HUMAN-IN-THE-LOOP pause #2. The reply must be one of:
-
-    * ``{"action": "approve"}``
-    * ``{"action": "edit", "plan": {...fields to change...}}``
-    * ``{"action": "reject"}``
-
-    Anything else (or an invalid edit) is NOT treated as approval: the node asks
-    again with an explanation, and gives up after MAX_PLAN_ATTEMPTS bad replies.
-    The graph routes on ``plan_decision`` (see ``route_after_approval``).
-    """
+    """HUMAN-IN-THE-LOOP pause #2. The reply must be one of:"""
     plan = _plan(state)
     attempts = state.get("plan_attempts", 0)
     payload: Dict[str, Any] = {"type": "plan_approval", "plan": plan.model_dump(mode="json"),
@@ -353,7 +336,7 @@ def approve_plan(state: Dict[str, Any], deps: Deps) -> Dict[str, Any]:
             "run_notes": [f"Plan reply not accepted: {error}"]}
 
 
-# ------------------------------------------------------------------ fetching
+# fetching
 def _make_call(i: int, what: str, plan: SearchPlan, pages: int) -> Dict[str, Any]:
     return {"name": "search_jobs", "id": f"call-{i}", "type": "tool_call",
             "args": {"what": what, "where": plan.location, "country": plan.country,
@@ -547,7 +530,7 @@ def fetch_complete(state: Dict[str, Any], deps: Deps) -> Dict[str, Any]:
     return {"status": "fetched", "run_notes": notes}
 
 
-# ----------------------------------------------------------------- analysis
+# analysis
 def analyze_batch(state: Dict[str, Any], deps: Deps) -> Dict[str, Any]:
     """One parallel branch (LangGraph Send): the LLM reads one batch of postings."""
     number = state["batch_number"]

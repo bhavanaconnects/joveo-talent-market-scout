@@ -1,14 +1,4 @@
-"""Logging configuration that cannot leak API secrets.
-
-Two layers of protection:
-
-1. Chatty HTTP libraries (httpx / httpcore) are forced to WARNING. At INFO,
-   httpx logs the full request URL, and Adzuna authenticates with ``app_key`` in
-   the query string, so an innocent-looking log line would print the key.
-2. A redacting filter on the handler scrubs the exact secret values and any
-   ``key=...`` / ``token=...`` query parameter from every record, including
-   exception tracebacks, from ANY logger.
-"""
+"""Logging configuration that cannot leak API secrets."""
 from __future__ import annotations
 
 import logging

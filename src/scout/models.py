@@ -1,8 +1,4 @@
-"""Pydantic data models shared across the agent.
-
-Design rule: *missing* data is ``None``, never ``0``. A posting with no salary has
-``salary_min is None``; a posting that pays 0 is treated as missing too.
-"""
+"""Pydantic data models shared across the agent."""
 from __future__ import annotations
 
 from datetime import datetime
@@ -71,11 +67,7 @@ class JobPosting(BaseModel):
 
     @property
     def has_disclosed_salary(self) -> bool:
-        """True only for a real (non-predicted) salary figure.
-
-        Adzuna can *estimate* salaries; counting those as 'disclosed' would
-        overstate how many employers publish pay.
-        """
+        """True only for a real (non-predicted) salary figure."""
         has_number = self.salary_min is not None or self.salary_max is not None
         return has_number and not self.salary_is_predicted
 

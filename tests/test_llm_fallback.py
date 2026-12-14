@@ -19,7 +19,7 @@ class Thing(BaseModel):
     name: str
 
 
-# ----------------------------------------------------------------- configuration
+# configuration
 def test_ollama_is_the_default_fallback_for_gemini():
     s = Settings(_env_file=None, adzuna_app_id="a", adzuna_app_key="k", llm_provider="gemini")
     assert s.llm_fallback_provider == "ollama"
@@ -56,7 +56,7 @@ def test_ollama_status_not_running():
     assert not ok and "not reachable" in msg and "ollama serve" in msg
 
 
-# ------------------------------------------------------- switching and switching back
+# switching and switching back
 def test_any_primary_failure_uses_fallback_and_says_so():
     primary = FakeLLM({"Thing": [RuntimeError("something broke")]})
     fallback = FakeLLM({"Thing": [Thing(name="from-ollama")]})
@@ -89,7 +89,7 @@ def test_no_fallback_means_primary_is_never_skipped():
     assert not health.primary_blocked  # nothing better to switch to, so keep trying it
 
 
-# ------------------------------------------------------------- the whole agent
+# the whole agent
 def test_full_run_completes_on_ollama_when_gemini_is_out_of_quota(monkeypatch):
     primary = FakeLLM({"ClarityAssessment": [DAILY_ERR], "SearchPlanDraft": [DAILY_ERR]}, tool_calls=DAILY_ERR)
     fallback = default_llm()  # plays the role of Ollama

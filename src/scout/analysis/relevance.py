@@ -1,12 +1,4 @@
-"""Deterministic job-title relevance filter.
-
-A posting is relevant when ALL words of at least one title variant appear in the
-posting title (order-independent, plural-insensitive). "Senior Data Analyst -
-Reporting" matches "data analyst"; "Data Engineer" does not.
-
-Known limitation (documented in the write-up): pure keyword matching misses
-unusual synonyms and can accept odd titles that merely contain the words.
-"""
+"""Deterministic job-title relevance filter."""
 from __future__ import annotations
 
 from typing import Iterable, List, Sequence, Set, Tuple

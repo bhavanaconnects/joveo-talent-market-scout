@@ -1,8 +1,4 @@
-"""Confidence levels with the reasons behind them (pure Python).
-
-Confidence is about HOW MUCH DATA supports a section, not about whether the
-conclusion is "good". Thresholds are documented rules of thumb, not statistics.
-"""
+"""Confidence levels with the reasons behind them (pure Python)."""
 from __future__ import annotations
 
 from typing import Dict, Optional

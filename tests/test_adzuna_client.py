@@ -132,7 +132,7 @@ def test_non_json_response_raises():
         search(client)
 
 
-# ------------------------------------------------------------------ the tool
+# the tool
 def tool_call(args):
     return {"name": "search_jobs", "args": args, "id": "call-1", "type": "tool_call"}
 

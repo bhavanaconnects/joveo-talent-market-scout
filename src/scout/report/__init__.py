@@ -1,1 +1,1 @@
-"""Phase 5: turn verified MarketStats into the structured market brief (JSON + Markdown)."""
+"""Builds the structured market brief (JSON and Markdown) from the computed market stats."""

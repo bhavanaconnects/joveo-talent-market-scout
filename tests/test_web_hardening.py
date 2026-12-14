@@ -26,7 +26,7 @@ def client(monkeypatch, *, token="", store=None, spawn=lambda fn: fn(), hosts=No
                       base_url="http://localhost"), svc
 
 
-# ---------------------------------------------------------------- access token
+# access token
 def test_everything_needs_the_token_when_one_is_set(monkeypatch):
     c, _ = client(monkeypatch, token=TOKEN)
     assert c.get("/").status_code == 401
@@ -77,7 +77,7 @@ def test_public_bind_requires_a_token():
     assert bind_problem("127.0.0.1", "") is None and bind_problem("localhost", "") is None
 
 
-# ---------------------------------------------------------------- housekeeping
+# housekeeping
 def start(c, role="Engineer", location="Texas"):
     return c.post("/api/runs", json={"role": role, "location": location}).json()["id"]
 
@@ -119,7 +119,7 @@ def test_clear_failed_keeps_runs_that_wait_for_you(monkeypatch):
     assert c.get(f"/api/runs/{waiting}").status_code == 200
 
 
-# ---------------------------------------------------------------- preferences API
+# preferences API
 def test_preferences_can_be_read_and_forgotten_over_http(monkeypatch):
     store = InMemoryStore()
     memory.save_preferences(store, memory.DEFAULT_USER, {"currency": "INR"})

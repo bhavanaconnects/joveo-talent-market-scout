@@ -10,7 +10,7 @@ use the demo (for example, in your submission email).
 ## Option A: Render (free, about 10 minutes)
 
 1. Push the project to a **public GitHub repository** (see "Before you push" below).
-2. Create an account at <https://render.com> and choose **New → Blueprint**. Connect the repository.
+2. Create an account at <https://render.com> and choose **New > Blueprint**. Connect the repository.
    Render reads `render.yaml` and proposes one web service, `joveo-talent-market-scout`.
 3. When asked, enter `ADZUNA_APP_ID`, `ADZUNA_APP_KEY` and `GOOGLE_API_KEY`. Leave `ACCESS_TOKEN` alone: Render generates one.
 4. Click **Apply**. The first build takes a few minutes. The service is live when the log shows
@@ -19,7 +19,7 @@ use the demo (for example, in your submission email).
 6. Open your `https://<name>.onrender.com` address. The browser asks for a user name and password:
    type anything as the user name and the token as the password.
 
-Prefer the manual route? **New → Web Service**, pick the repository, runtime **Docker**, instance type **Free**,
+Prefer the manual route? **New > Web Service**, pick the repository, runtime **Docker**, instance type **Free**,
 health check path `/healthz`, and add the same environment variables as in `render.yaml`.
 
 ### What to expect on the free plan
@@ -56,7 +56,7 @@ Mount a volume at `/app/data` if the platform offers one and you want runs to su
 - [ ] `data/` is not committed (the `.gitignore` already covers the SQLite files and their `-wal` / `-shm` companions).
 - [ ] `pytest -q` passes.
 - [ ] The samples were regenerated with real answers (see README).
-- [ ] `src/scout/web/static/joveo-logo.svg` (or `.png`) is added if you have the official logo file.
+- [ ] `src/scout/web/static/joveo-logo.png` is present (the interface falls back to a text mark without it).
 
 ## Troubleshooting
 - **400 "Invalid host header"**: add the address you typed to `ALLOWED_HOSTS`.

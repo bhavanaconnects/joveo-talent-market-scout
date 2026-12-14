@@ -1,14 +1,4 @@
-"""LangGraph wiring: nodes, edges and the two routing decisions.
-
-  START -> intake -> assess_request --(needs questions)--> ask_user [interrupt]
-                          ^                                    |
-                          +---- merge_answers <----------------+
-           assess_request --(clear)--> plan_search --> [approve_plan (interrupt)] -->
-           approve_plan --(approve)--> fetch_postings | --(invalid reply)--> approve_plan | --(reject)--> END
-           fetch_postings -> filter_postings --(too few, retries left)--> broaden_search -> fetch_postings
-                                              --(enough, or retries used)--> fetch_complete
-           fetch_complete -> analyze_batch (one per batch, via Send) -> analyze_market -> write_brief -> END
-"""
+"""LangGraph wiring: nodes, edges and the two routing decisions."""
 from __future__ import annotations
 
 from typing import Any, Dict, Optional
@@ -49,17 +39,17 @@ def build_graph(deps: Deps, checkpointer: Any, store: Any = None):
     g.add_node("analyze_market", lambda s: N.analyze_market(s, deps))
     g.add_node("write_brief", lambda s: write_brief(s, deps))
 
-    # --- routing decision 1: clarify or skip -------------------------------
+    # routing decision 1: clarify or skip
     def route_after_assess(state: Dict[str, Any]) -> str:
         if state.get("status") == "failed":
             return "end"
         return "ask_user" if state.get("needs_clarification") else "plan_search"
 
-    # --- optional second pause ---------------------------------------------
+    # optional second pause
     def route_after_plan(state: Dict[str, Any]) -> str:
         return "approve_plan" if deps.settings.require_plan_approval else "fetch_postings"
 
-    # --- routing decision 3: what did the human decide about the plan? -----
+    # routing decision 3: what did the human decide about the plan?
     def route_after_approval(state: Dict[str, Any]) -> str:
         decision = state.get("plan_decision")
         if decision == "approve":
@@ -68,7 +58,7 @@ def build_graph(deps: Deps, checkpointer: Any, store: Any = None):
             return "approve_plan"  # invalid reply: ask again on the same thread
         return "end"  # rejected
 
-    # --- routing decision 2: enough postings, or broaden (max 2 retries) ---
+    # routing decision 2: enough postings, or broaden (max 2 retries)
     def route_after_filter(state: Dict[str, Any]) -> str:
         if state.get("search_sufficient") or state.get("fetch_fatal"):
             return "fetch_complete"
@@ -76,7 +66,7 @@ def build_graph(deps: Deps, checkpointer: Any, store: Any = None):
             return "fetch_complete"
         return "broaden_search"
 
-    # --- fan out: one LLM branch per batch of postings ----------------------
+    # fan out: one LLM branch per batch of postings
     def route_batches(state: Dict[str, Any]):
         postings = state.get("postings", [])
         if not postings or not deps.settings.llm_batch_analysis:

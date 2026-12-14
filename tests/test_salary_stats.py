@@ -10,7 +10,7 @@ def sal(i, value, **kw):
     return posting(id=str(i), company=f"C{i}", salary_min=value, salary_max=value, **kw)
 
 
-# ---- percentile maths, checked by hand (same as Excel PERCENTILE.INC)
+# percentile maths, checked by hand (same as Excel PERCENTILE.INC)
 def test_percentile_known_values():
     v = [1, 2, 3, 4]
     assert percentile(v, 50) == 2.5 and percentile(v, 25) == 1.75 and percentile(v, 75) == 3.25

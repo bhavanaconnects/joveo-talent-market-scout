@@ -94,7 +94,7 @@ export const retryPanel = run => {
   return box;
 };
 
-// ---------- Conversation thread (AI Assistant) ----------
+// conversation thread (AI Assistant)
 const msg = (who, ...kids) => h('div', {class: `msg ${who}`},
   h('div', {class: 'avatar', 'aria-hidden': 'true'}, icon(who === 'agent' ? 'sparkle' : 'user')),
   h('div', {class: 'bubble'}, kids));

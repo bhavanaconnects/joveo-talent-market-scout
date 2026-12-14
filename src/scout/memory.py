@@ -1,11 +1,5 @@
-"""Long-term memory (stretch goal): a LangGraph ``Store`` that remembers the user's optional
-preferences between runs.
-
-What is remembered: ``currency``, ``work_mode`` and ``experience_level``, but only values the user
-actually typed. They are filled in on a later request that leaves them empty, and always announced
-in the run notes. Nothing else (roles, locations, postings, results) is stored here.
-
-Memory is best-effort: a store failure is logged and the run continues without it.
+"""
+Long-term memory (stretch goal): a LangGraph ``Store`` that remembers the user's optional preferences between runs.
 """
 from __future__ import annotations
 
@@ -70,10 +64,7 @@ def forget_preferences(store: Any, user_id: str) -> None:
 
 
 def apply_preferences(request: HiringRequest, saved: Dict[str, str]) -> Tuple[HiringRequest, Dict[str, str], Dict[str, str]]:
-    """Fill empty optional fields from ``saved``.
-
-    Returns (request, applied, explicit): ``applied`` came from memory, ``explicit`` was typed by the user.
-    """
+    """Fill empty optional fields from ``saved``."""
     data = request.model_dump()
     explicit = {f: str(data[f]) for f in PREFERENCE_FIELDS if data.get(f)}
     applied = {f: v for f, v in saved.items() if f not in explicit}

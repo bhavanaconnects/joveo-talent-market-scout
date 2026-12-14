@@ -51,7 +51,7 @@ def default_llm(**over):
     return FakeLLM(structured, tool_calls=over.pop("tool_calls", [search_call("data analyst")]))
 
 
-# ----------------------------------------------------------------- tests
+# tests
 def test_clear_request_skips_the_pause(monkeypatch):
     app = make_app(default_llm(), monkeypatch)
     start(app, cfg())

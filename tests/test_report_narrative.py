@@ -1,4 +1,4 @@
-"""Phase 5: the LLM writes prose, Python validates it. Invented numbers must never get through."""
+"""the LLM writes prose, Python validates it. Invented numbers must never get through."""
 from datetime import datetime, timezone
 
 from scout.analysis.pipeline import analyze_postings

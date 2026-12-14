@@ -1,12 +1,4 @@
-"""Adzuna jobs API: HTTP client plus the LangChain ``@tool`` the model calls.
-
-Responsibilities handled here (assessment edge cases):
-  * pagination across several pages
-  * rate limits (HTTP 429, honouring Retry-After) and 5xx / timeouts with backoff
-  * validation of every external record (bad records are skipped and counted)
-  * graceful partial results if a later page fails
-  * never leaking the API key into error messages or logs
-"""
+"""Adzuna jobs API: HTTP client plus the LangChain ``@tool`` the model calls."""
 from __future__ import annotations
 
 import json
@@ -46,7 +38,7 @@ class AdzunaAPIError(AdzunaError):
     """Any other API/transport failure, or a malformed response."""
 
 
-# ---------------------------------------------------------------- validation
+# validation
 class _RawCompany(BaseModel):
     model_config = ConfigDict(extra="ignore")
     display_name: Optional[str] = None
@@ -105,7 +97,7 @@ def _parse_datetime(value: Optional[str]) -> Optional[datetime]:
     return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
 
 
-# -------------------------------------------------------------------- client
+# client
 class AdzunaClient:
     """Thin, testable wrapper around the Adzuna search endpoint."""
 
@@ -129,7 +121,7 @@ class AdzunaClient:
         self._max_retries = max_retries
         self._sleep = sleep
 
-    # -- one HTTP page, with retries -------------------------------------
+    # one HTTP page, with retries
     def get_page_raw(
         self, country: str, page: int, params: Dict[str, Any]
     ) -> Dict[str, Any]:
@@ -189,7 +181,7 @@ class AdzunaClient:
                 pass
         self._sleep(min(wait, MAX_RETRY_AFTER_SECONDS))
 
-    # -- multi-page search ------------------------------------------------
+    # multi-page search
     def search(
         self,
         *,
@@ -261,7 +253,7 @@ def build_client() -> AdzunaClient:
     )
 
 
-# ---------------------------------------------------------------------- tool
+# tool
 @tool(response_format="content_and_artifact")
 def search_jobs(
     what: str,

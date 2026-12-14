@@ -1,1 +1,1 @@
-"""Phase 6 web layer."""
+"""Web interface and API."""

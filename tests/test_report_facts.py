@@ -1,4 +1,4 @@
-"""Phase 5: deterministic insights. Every figure must trace back to postings."""
+"""deterministic insights. Every figure must trace back to postings."""
 from datetime import timedelta
 
 from scout.analysis.pipeline import analyze_postings

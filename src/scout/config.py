@@ -1,7 +1,4 @@
-"""Application settings, loaded from environment variables / a local .env file.
-
-Secrets are wrapped in ``SecretStr`` so they never show up in logs or reprs.
-"""
+"""Application settings, loaded from environment variables / a local .env file."""
 from __future__ import annotations
 
 from functools import lru_cache
@@ -76,11 +73,7 @@ class Settings(BaseSettings):
         return hosts or ["127.0.0.1", "localhost"]
 
     def config_problems(self) -> List[str]:
-        """Human-readable list of missing settings (empty list = ready to run).
-
-        Checked once at startup so the user gets one clear message instead of a
-        stack trace halfway through a run. No network calls are made here.
-        """
+        """Human-readable list of missing settings (empty list = ready to run)."""
         problems: List[str] = []
         if not self.adzuna_app_id or not self.adzuna_app_key.get_secret_value():
             problems.append("ADZUNA_APP_ID and ADZUNA_APP_KEY are not set in .env.")

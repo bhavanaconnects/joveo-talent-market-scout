@@ -1,10 +1,4 @@
-"""Pydantic models for the final market brief (the JSON report).
-
-Design rules:
-  * Every number in the brief comes from the Phase 4 ``MarketStats`` (computed by Python).
-  * Every insight lists the posting ids behind it, so a reader can trace a figure to real adverts.
-  * Exactly one hiring-outlook label; it is copied from the deterministic analysis, never chosen by the LLM.
-"""
+"""Pydantic models for the final market brief (the JSON report)."""
 from __future__ import annotations
 
 from datetime import datetime

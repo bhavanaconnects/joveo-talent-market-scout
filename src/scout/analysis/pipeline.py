@@ -1,9 +1,4 @@
-"""Orchestrates the deterministic analysis: relevant postings in, ``MarketStats`` out.
-
-No LLM is involved and no I/O happens here, so the whole module is trivially
-testable and cannot invent a number. The LangGraph node ``analyze_market`` is a
-thin wrapper around ``analyze_postings``.
-"""
+"""Orchestrates the deterministic analysis: relevant postings in, ``MarketStats`` out."""
 from __future__ import annotations
 
 import logging

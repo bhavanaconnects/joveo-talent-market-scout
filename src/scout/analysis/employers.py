@@ -1,11 +1,4 @@
-"""Employer aggregation with conservative name normalisation (pure Python).
-
-Only variations that are reliably the same company are merged: case, punctuation
-and legal suffixes ("Acme Pvt. Ltd." == "ACME Private Limited" == "Acme"). Words
-such as "India" or "Technologies" are NOT stripped, because "Acme India" and
-"Acme" may be different hiring entities. Merging too eagerly would be worse than
-leaving a few variants apart.
-"""
+"""Employer aggregation with conservative name normalisation (pure Python)."""
 from __future__ import annotations
 
 from collections import Counter, defaultdict

@@ -1,8 +1,4 @@
-"""LLM factory: Gemini (primary) or Ollama (local fallback).
-
-Everything else in the app asks this module for a chat model and never imports
-a provider SDK directly, so switching providers is a one-line .env change.
-"""
+"""LLM factory: Gemini (primary) or Ollama (local fallback)."""
 from __future__ import annotations
 
 import re
@@ -23,11 +19,7 @@ def strip_think_tags(text: str) -> str:
 
 
 def message_text(content: object) -> str:
-    """Return plain text from a model reply.
-
-    Gemini returns a list of content blocks; Ollama returns a string. This
-    handles both and also removes <think> blocks.
-    """
+    """Return plain text from a model reply."""
     if isinstance(content, str):
         return strip_think_tags(content)
     parts = []
@@ -41,10 +33,7 @@ def message_text(content: object) -> str:
 
 
 def gemini_ignores_temperature(model: str) -> bool:
-    """Gemini 3+ models use fixed sampling settings and warn if temperature is sent.
-
-    Unknown names (e.g. the ``-latest`` aliases) keep the old behaviour of sending it.
-    """
+    """Gemini 3+ models use fixed sampling settings and warn if temperature is sent."""
     m = re.match(r"gemini-(\d+)", model.lower())
     return bool(m) and int(m.group(1)) >= 3
 
@@ -86,12 +75,7 @@ def get_chat_model(
 
 
 def get_fallback_model(settings: Optional[Settings] = None) -> Optional[BaseChatModel]:
-    """Second model used when the primary fails or runs out of quota (LLM_FALLBACK_PROVIDER).
-
-    Building the model does not contact the server, so this is safe even if Ollama is not
-    running yet. Returns None when disabled ("none") or when it would be the same provider
-    as the primary (a fallback identical to the primary adds nothing).
-    """
+    """Second model used when the primary fails or runs out of quota (LLM_FALLBACK_PROVIDER)."""
     settings = settings or get_settings()
     provider = (settings.llm_fallback_provider or "none").lower()
     if provider == "none" or provider == settings.llm_provider.lower():
@@ -100,10 +84,7 @@ def get_fallback_model(settings: Optional[Settings] = None) -> Optional[BaseChat
 
 
 def ollama_status(settings: Optional[Settings] = None, client: Optional[Any] = None) -> Tuple[bool, str]:
-    """Is the local Ollama server reachable and is the configured model downloaded?
-
-    Returns (ready, human_readable_message). Never raises; used for a friendly startup warning.
-    """
+    """Is the local Ollama server reachable and is the configured model downloaded?"""
     settings = settings or get_settings()
     base = settings.ollama_base_url.rstrip("/")
     wanted = settings.ollama_model

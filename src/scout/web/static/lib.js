@@ -18,7 +18,7 @@ export function svg(tag, attrs = {}, ...kids) {
   return el;
 }
 
-// ---------- API ----------
+// API
 export async function api(path, body) {
   let res;
   try {
@@ -45,7 +45,7 @@ export async function clearFailedRuns() {
   return deleted;
 }
 
-// ---------- Icons (24px stroke paths) ----------
+// icons (24px stroke paths)
 const ICONS = {
   grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm5 12 4 4',
@@ -75,7 +75,7 @@ const ICONS = {
 export const icon = (name, cls = '') =>
   svg('svg', {viewBox: '0 0 24 24', class: ('icon ' + cls).trim(), 'aria-hidden': 'true', focusable: 'false'}, svg('path', {d: ICONS[name] || ICONS.info}));
 
-// ---------- Formatting ----------
+// formatting
 export const MIN_SALARIES = 4; // same minimum the backend uses for quartiles
 export const num = n => (n == null || Number.isNaN(Number(n))) ? '—' : new Intl.NumberFormat('en').format(n);
 export const day = d => { const t = new Date(d); return Number.isNaN(+t) ? '' : t.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'}); };
@@ -108,7 +108,7 @@ export const badge = (label, tone = 'muted') => h('span', {class: `badge ${tone}
 export const statusBadge = s => badge(STATUS[s]?.label || s || 'Unknown', STATUS[s]?.tone || 'muted');
 export const confidenceBadge = level => badge(level || 'Unknown', {High: 'ok', Medium: 'info', Low: 'warn'}[level] || 'muted');
 
-// ---------- Building blocks ----------
+// building blocks
 export const card = (heading, ...kids) => h('section', {class: 'panel'}, heading && h('h2', {class: 'panel-title'}, heading), kids);
 export const head = (heading, sub, ...actions) => h('header', {class: 'page-head'},
   h('div', {}, h('h1', {}, heading), sub && h('p', {class: 'lede'}, sub)), actions.length > 0 && h('div', {class: 'actions'}, actions));

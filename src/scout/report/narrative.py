@@ -1,17 +1,4 @@
-"""The writing step: the LLM drafts prose, Python verifies every word that matters.
-
-What the LLM may produce (schema ``BriefNarrative``): a 2-3 sentence summary, one
-"so what" sentence per insight, a choice of job title and lead skills (from options
-Python supplies), a recommendation rationale and a one-line outlook reason.
-
-What the LLM may NOT do, enforced by ``validate_narrative``:
-  * introduce a number that is not already in the verified facts (anything else is rejected)
-  * pick a title or skill that is not in the supplied options
-  * name a different hiring-outlook label than the analysis computed
-Each field is validated on its own; a rejected field is replaced by a deterministic
-template and the swap is reported in the run notes. If the LLM is unavailable the whole
-narrative comes from templates, so a brief is ALWAYS produced.
-"""
+"""The writing step: the LLM drafts prose, Python verifies every word that matters."""
 from __future__ import annotations
 
 import json
@@ -34,7 +21,7 @@ MAX_REASON_CHARS = 220
 MAX_RATIONALE_CHARS = 400
 
 
-# ------------------------------------------------------------ number guard
+# number guard
 def _norm_number(token: str) -> str:
     value = float(token.replace(",", "").rstrip("."))
     return f"{value:.6f}".rstrip("0").rstrip(".")
@@ -82,7 +69,7 @@ def _wrong_label(text: str, label: str) -> bool:
     return False
 
 
-# ----------------------------------------------------------------- context
+# context
 @dataclass
 class NarrativeContext:
     stats: MarketStats
@@ -110,7 +97,7 @@ def build_context(stats: MarketStats, insights: List[Insight], title_options: Li
     return ctx
 
 
-# --------------------------------------------------------------- fallbacks
+# fallbacks
 def fallback_summary(stats: MarketStats) -> str:
     n = stats.overview.total_relevant
     where = f"{stats.role} in {stats.location}"
@@ -152,7 +139,7 @@ FALLBACK_RATIONALE = ("The title is the one used by the most analysed postings; 
                       "frequently requested ones; the salary band is the middle 50% of disclosed pay.")
 
 
-# -------------------------------------------------------------- validation
+# validation
 @dataclass
 class Narrative:
     summary: str
@@ -263,7 +250,7 @@ def fallback_narrative(ctx: NarrativeContext, notes: Optional[List[str]] = None)
                      FALLBACK_RATIONALE, fallback_outlook_reason(ctx.stats), "fallback", list(notes or []))
 
 
-# --------------------------------------------------------------- LLM call
+# LLM call
 def llm_payload(ctx: NarrativeContext) -> Dict[str, Any]:
     s = ctx.stats
     return {

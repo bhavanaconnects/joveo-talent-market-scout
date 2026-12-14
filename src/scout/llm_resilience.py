@@ -1,14 +1,4 @@
-"""Classify LLM provider failures and decide how to react.
-
-Why this exists (seen in a real run on Gemini's free tier):
-  * A per-DAY quota error cannot be fixed by retrying, so retries only burn time and more quota.
-  * A per-MINUTE limit usually tells us how long to wait; guessing 3/6/9 seconds is wasteful.
-  * 503 "service unavailable" is a transient server problem, not a bad answer from the model:
-    it needs a pause, not a "your reply was invalid" repair prompt.
-
-Classification is a best-effort reading of the error text, because providers word these
-differently. Anything not recognised is "other" and keeps the previous behaviour.
-"""
+"""Classify LLM provider failures and decide how to react."""
 from __future__ import annotations
 
 import re
