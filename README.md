@@ -4,7 +4,7 @@ A LangGraph agent that takes a hiring request (role + location) and produces a s
 from real job postings. It asks you questions when the request is unclear, shows its search plan before it
 fetches anything, and writes the brief as JSON and Markdown.
 
-It was built for the Joveo AI Enablement Engineer assessment. The write-up is in [docs/WRITEUP.md](docs/WRITEUP.md)
+It was built for the Joveo AI Enablement Fellow assessment. The write-up is in [docs/WRITEUP.md](docs/WRITEUP.md)
 and the deployment steps are in [docs/DEPLOY.md](docs/DEPLOY.md).
 
 ## How it works
