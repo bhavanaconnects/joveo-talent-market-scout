@@ -1,6 +1,6 @@
 # Clarifying questions
 
-Original request: role 'software engineer', location 'austin'.
+Original request: role 'Engineer', location 'Texas'.
 
 The graph paused 1 time(s) with these questions:
 
