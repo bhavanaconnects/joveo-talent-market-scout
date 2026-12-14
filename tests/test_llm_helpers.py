@@ -40,3 +40,10 @@ def test_temperature_not_sent_to_models_that_ignore_it():
 
 def test_temperature_zero_kept_for_older_models():
     assert get_chat_model("gemini", gemini_settings("gemini-2.5-flash")).temperature == 0
+
+
+def test_llm_clients_get_timeouts_so_a_stuck_call_cannot_freeze_a_run():
+    s = Settings(_env_file=None, google_api_key="test-key-not-real", gemini_model="gemini-3.5-flash-lite",
+                 llm_timeout_seconds=42, ollama_timeout_seconds=99)
+    assert get_chat_model("gemini", s).timeout == 42
+    assert get_chat_model("ollama", s).client_kwargs == {"timeout": 99}

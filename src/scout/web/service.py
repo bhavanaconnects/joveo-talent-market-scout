@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import sqlite3
 import threading
 import uuid
 from typing import Any, Callable, Dict, List, Optional
@@ -31,6 +32,9 @@ class RunService:
         self._lock = threading.RLock()
         self._running: Dict[str, Dict[str, Any]] = {}  # thread_id -> request
         self._errors: Dict[str, str] = {}
+        # thread_id -> ((latest checkpoint id, running, errored), summary row). The run list is polled
+        # by the browser, so a run is only re-read when its checkpoint has actually changed.
+        self._summaries: Dict[str, Any] = {}
 
     @staticmethod
     def _config(tid: str) -> Dict[str, Any]:
@@ -50,6 +54,7 @@ class RunService:
             finally:
                 with self._lock:
                     self._running.pop(tid, None)
+                self._compact(tid)
 
         self.spawn(work)
 
@@ -90,24 +95,103 @@ class RunService:
             "clarifications": values.get("clarifications", []),
         }
 
-    def list(self) -> List[Dict[str, Any]]:
-        ids = dict.fromkeys(list(self._running))
+    # --- cheap run listing -------------------------------------------------------------------
+    def _sql(self):
+        """The saver's connection and lock when it is a SqliteSaver, else (None, None)."""
+        return getattr(self.checkpointer, "conn", None), getattr(self.checkpointer, "lock", None)
+
+    def _heads(self) -> Dict[str, str]:
+        """thread_id -> newest checkpoint id. One small SQL query; nothing is deserialised.
+
+        (Iterating ``checkpointer.list()`` instead decodes EVERY checkpoint of EVERY run just to
+        learn the thread ids, which got slower with each run ever made and held the database lock.)
+        """
+        conn, lock = self._sql()
+        if conn is not None and lock is not None:
+            try:
+                with lock:
+                    rows = conn.execute("SELECT thread_id, MAX(checkpoint_id) FROM checkpoints "
+                                        "WHERE checkpoint_ns = '' GROUP BY thread_id").fetchall()
+                return {tid: cid for tid, cid in rows}
+            except sqlite3.Error:  # e.g. tables not created yet: the generic path below sets them up
+                log.info("Fast run listing unavailable; using the generic path.")
+        heads: Dict[str, str] = {}
         for item in self.checkpointer.list(None):
-            ids[item.config["configurable"]["thread_id"]] = None
+            cfg = item.config["configurable"]
+            heads[cfg["thread_id"]] = cfg.get("checkpoint_id", "")
+        return heads
+
+    def list(self) -> List[Dict[str, Any]]:
+        heads = self._heads()
+        ids = dict.fromkeys(list(self._running))
+        ids.update(dict.fromkeys(heads))
+        for gone in set(self._summaries) - set(ids):
+            self._summaries.pop(gone, None)
         rows = []
         for tid in ids:
+            key = (heads.get(tid), tid in self._running, tid in self._errors)
+            cached = self._summaries.get(tid)
+            if cached and cached[0] == key:
+                rows.append(cached[1])
+                continue
             try:
                 run = self.get(tid)
             except Exception:  # noqa: BLE001 - one bad checkpoint must not hide the rest
                 log.warning("Could not read run %s", tid)
                 continue
             stats, brief = run["stats"] or {}, run["brief"] or {}
-            rows.append({
+            row = {
                 **{k: run[k] for k in ("id", "status", "updated_at", "request")},
                 "postings": (stats.get("overview") or {}).get("total_relevant"),
                 "outlook": (brief.get("hiring_outlook") or {}).get("label"),
-            })
+            }
+            self._summaries[tid] = (key, row)
+            rows.append(row)
         return sorted(rows, key=lambda r: r["updated_at"] or "9999", reverse=True)
+
+    # --- keeping the database small ----------------------------------------------------------
+    def _compact(self, tid: str) -> int:
+        """Keep only the newest checkpoint (and its pending writes) of one run; return rows removed.
+
+        Every step of a run stores a full copy of its state (about 100 KB each), and nothing here reads
+        history: status, resume and retry all use the newest checkpoint. Safe to call whenever the
+        run is not executing (finished, paused or failed).
+        """
+        conn, lock = self._sql()
+        if conn is None or lock is None:
+            return 0
+        try:
+            with lock:
+                row = conn.execute("SELECT MAX(checkpoint_id) FROM checkpoints WHERE thread_id=? AND checkpoint_ns=''",
+                                   (tid,)).fetchone()
+                keep = row[0] if row else None
+                if not keep:
+                    return 0
+                removed = conn.execute("DELETE FROM writes WHERE thread_id=? AND checkpoint_ns='' AND checkpoint_id<>?",
+                                       (tid, keep)).rowcount
+                removed += conn.execute("DELETE FROM checkpoints WHERE thread_id=? AND checkpoint_ns='' AND checkpoint_id<>?",
+                                        (tid, keep)).rowcount
+                conn.commit()
+            return removed
+        except sqlite3.Error:
+            log.warning("Could not compact run %s", tid)
+            return 0
+
+    def compact_all(self) -> int:
+        """One-time tidy-up of runs made before compaction existed. Call at start-up, before serving."""
+        removed = 0
+        for tid in self._heads():
+            if tid not in self._running:
+                removed += self._compact(tid)
+        conn, lock = self._sql()
+        if removed and conn is not None and lock is not None:
+            try:
+                with lock:
+                    conn.commit()
+                    conn.execute("VACUUM")  # give the freed space back to the operating system
+            except sqlite3.Error:
+                log.info("Skipped VACUUM.")
+        return removed
 
     def resume(self, tid: str, kind: str, number: int, value: Any) -> None:
         """Answer the pending pause; reject stale or double submissions."""
@@ -143,6 +227,7 @@ class RunService:
             self.get(tid)  # NotFound if there is no such run
             self.checkpointer.delete_thread(tid)
             self._errors.pop(tid, None)
+            self._summaries.pop(tid, None)
 
     def clear_failed(self) -> int:
         """Delete every run that failed, errored or was interrupted. Returns how many were removed."""

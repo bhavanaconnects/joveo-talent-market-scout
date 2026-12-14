@@ -18,6 +18,9 @@ export function svg(tag, attrs = {}, ...kids) {
   return el;
 }
 
+/** Returned by a page that updated itself in place, so the router must not rebuild the view. */
+export const KEEP = Symbol('keep');
+
 // API
 export async function api(path, body) {
   let res;

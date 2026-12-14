@@ -37,7 +37,7 @@ def test_suggested_delay_formats():
 
 def test_wait_seconds_prefers_server_hint_and_is_capped():
     assert wait_seconds(MINUTE_ERR, 3.0, 0) == 23.5
-    assert wait_seconds(RuntimeError("retry in 500s 429"), 3.0, 0) == 60.0
+    assert wait_seconds(RuntimeError("retry in 500s 429"), 3.0, 0) == 30.0
     assert wait_seconds(RuntimeError("429"), 3.0, 1) == 6.0  # linear backoff
 
 

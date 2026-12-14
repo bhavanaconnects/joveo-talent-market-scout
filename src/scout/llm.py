@@ -53,7 +53,8 @@ def get_chat_model(
         return ChatGoogleGenerativeAI(
             model=settings.gemini_model,
             google_api_key=settings.google_api_key.get_secret_value(),
-            max_retries=2,
+            max_retries=1,  # our own layer (structured.py) classifies and retries; hidden retries only add waiting
+            timeout=settings.llm_timeout_seconds,
             **extra,
         )
 
@@ -65,6 +66,7 @@ def get_chat_model(
             base_url=settings.ollama_base_url,
             temperature=0,
             num_ctx=settings.ollama_num_ctx,
+            client_kwargs={"timeout": settings.ollama_timeout_seconds},
         )
         try:  # `reasoning` switches off Qwen3 thinking in recent versions
             return ChatOllama(reasoning=False, **kwargs)

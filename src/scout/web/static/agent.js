@@ -19,11 +19,38 @@ export function stepper(run) {
       h('span', {class: 'dot'}, i < at ? icon('check') : i + 1), h('span', {}, name))));
 }
 
+const progressSig = run => `${stageIndex(run.step)}|${(run.notes || []).length}`;
+
 export function progressPanel(run) {
   const at = stageIndex(run.step);
-  return card('', h('div', {class: 'progress-head'}, h('div', {class: 'spinner', 'aria-hidden': 'true'}),
+  const panel = card('', h('div', {class: 'progress-head'}, h('div', {class: 'spinner', 'aria-hidden': 'true'}),
     h('div', {}, h('h2', {class: 'panel-title flush'}, STAGES[at][1] + '…'), h('p', {class: 'muted'}, 'This page updates on its own. You can leave and come back; the run keeps going.'))),
     stepper(run), activityLog(run));
+  Object.assign(panel.dataset, {live: run.id, stage: String(at), sig: progressSig(run)});
+  return panel;
+}
+
+/**
+ * Bring an already-visible progress panel up to date WITHOUT rebuilding it. Rebuilding on every poll
+ * restarted the spinner animation and collapsed the activity log the person had open.
+ * Returns true if anything changed.
+ */
+export function updateProgress(panel, run) {
+  const sig = progressSig(run);
+  if (panel.dataset.sig === sig) return false; // nothing new: touch nothing
+  const at = stageIndex(run.step);
+  if (panel.dataset.stage !== String(at)) {
+    panel.querySelector('.panel-title').textContent = STAGES[at][1] + '…';
+    panel.querySelector('.stepper').replaceWith(stepper(run));
+    panel.dataset.stage = String(at);
+  }
+  const fresh = activityLog(run), old = panel.querySelector('.log');
+  if (fresh) {
+    if (old) { fresh.open = old.open; old.replaceWith(fresh); } // keep it open or closed as the person left it
+    else panel.append(fresh);
+  }
+  panel.dataset.sig = sig;
+  return true;
 }
 
 export function activityLog(run) {
