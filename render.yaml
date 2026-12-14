@@ -13,8 +13,6 @@ services:
         sync: false
       - key: GOOGLE_API_KEY
         sync: false
-      - key: ACCESS_TOKEN          # the password for the site; Render generates a random one for you
-        generateValue: true
       - key: ALLOWED_HOSTS
         value: "*.onrender.com"
       - key: LLM_PROVIDER
