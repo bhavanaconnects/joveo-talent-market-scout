@@ -4,7 +4,6 @@ from __future__ import annotations
 import base64
 import binascii
 import json
-import logging
 import secrets
 from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional
@@ -49,11 +48,7 @@ def build_service() -> RunService:
     saver = make_sqlite_checkpointer(settings.checkpoint_db_path)
     store = make_sqlite_store(settings.memory_db_path) if settings.long_term_memory else None
     deps = Deps(llm=get_chat_model(), settings=settings, fallback_llm=get_fallback_model())
-    service = RunService(build_graph(deps, saver, store=store), saver, Command, store=store)
-    freed = service.compact_all()  # shrink history left by earlier runs, once, before serving
-    if freed:
-        logging.getLogger(__name__).info("Compacted old run history (%d rows removed).", freed)
-    return service
+    return RunService(build_graph(deps, saver, store=store), saver, Command, store=store)
 
 
 LOOPBACK = {"127.0.0.1", "localhost", "::1"}

@@ -358,11 +358,9 @@ def _tool_calls_from_model(plan: SearchPlan, deps: Deps, notes: List[str]) -> Li
 
     for role, model in candidates:
         for attempt in range(2):  # one retry, only for transient problems
-            started = time.perf_counter()
             try:
                 ai = model.bind_tools([search_jobs]).invoke(messages)
                 raw_calls = list(getattr(ai, "tool_calls", None) or [])
-                logger.info("Tool-calling: %s model answered in %.1fs.", role, time.perf_counter() - started)
                 if role == "fallback":
                     notes.append("Tool-calling step used the fallback model.")
                 break

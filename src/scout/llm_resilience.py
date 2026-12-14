@@ -10,7 +10,7 @@ from scout.logging_setup import RedactingFilter
 
 DAILY, RATE_LIMIT, UNAVAILABLE, OTHER = "daily_quota", "rate_limit", "unavailable", "other"
 TRANSIENT_KINDS = (RATE_LIMIT, UNAVAILABLE)
-MAX_WAIT_SECONDS = 30.0  # an interactive run should not sit idle for longer than this
+MAX_WAIT_SECONDS = 60.0
 PRIMARY_COOLDOWN_SECONDS = 900.0  # after a daily-quota error, skip the primary model for 15 minutes
 TRANSIENT_COOLDOWN_SECONDS = 120.0  # after repeated rate-limit/outage failures, skip it for 2 minutes
 

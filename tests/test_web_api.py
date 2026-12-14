@@ -20,7 +20,7 @@ def test_search_approve_and_download_survives_restart(monkeypatch, tmp_path):
     second = client()  # a new process must see the paused run
     run = second.get(f"/api/runs/{tid}").json()
     assert run["status"] == "plan_approval"
-    assert run["clarifications"] == []  # exposed for the assistant view; empty when nothing was asked
+    assert run["clarifications"] == []  # exposed for the run page; empty when nothing was asked
     body = {"attempt": run["pause"]["attempt"], "action": "approve"}
     assert second.post(f"/api/runs/{tid}/plan", json=body).status_code == 202
     assert second.get(f"/api/runs/{tid}").json()["status"] == "completed"

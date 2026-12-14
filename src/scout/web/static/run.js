@@ -1,7 +1,7 @@
 // Run detail (market intelligence) and the written report.
-import {h, api, icon, card, head, btn, note, empty, newButton, stat, num, day, money, title, statusBadge, confidenceBadge, badge, MIN_SALARIES, KEEP} from './lib.js';
+import {h, api, icon, card, head, btn, note, empty, newButton, stat, num, day, money, title, statusBadge, confidenceBadge, badge, MIN_SALARIES} from './lib.js';
 import {bars, donut, trend, funnel} from './charts.js';
-import {progressPanel, updateProgress, clarification, approval, retryPanel} from './agent.js';
+import {progressPanel, clarification, approval, retryPanel} from './agent.js';
 
 const grid = (cls, ...kids) => h('div', {class: `grid ${cls}`}, kids);
 const salaryThin = run => (run.stats?.salary?.disclosed_count || 0) < MIN_SALARIES;
@@ -87,12 +87,7 @@ export async function runPage(id, mode, ctx) {
   const crumb = h('a', {class: 'crumb', href: mode === 'report' ? '#/reports' : '#/intelligence'}, icon('arrow', 'flip'), mode === 'report' ? 'Reports' : 'Market intelligence');
   const heading = (...actions) => [crumb, head(title(run), h('span', {class: 'inline-badge'}, statusBadge(run.status), run.brief?.generated_at && h('small', {}, 'Generated ' + day(run.brief.generated_at))), ...actions)];
   ctx.watch(run.status, id);
-  if (run.status === 'running') {
-    ctx.poll();
-    const live = ctx.fresh && ctx.view.querySelector(`[data-live="${id}"]`);
-    if (live) { updateProgress(live, run); return KEEP; } // same run, same page: patch in place
-    return [...heading(), progressPanel(run)];
-  }
+  if (run.status === 'running') { ctx.poll(); return [...heading(), progressPanel(run)]; }
   if (run.status === 'clarification') return [...heading(), clarification(run)];
   if (run.status === 'plan_approval') return [...heading(), approval(run)];
   if (run.status === 'error' || run.status === 'interrupted') return [...heading(), retryPanel(run)];

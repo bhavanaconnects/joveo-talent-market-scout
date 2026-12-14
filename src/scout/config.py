@@ -38,10 +38,6 @@ class Settings(BaseSettings):
     llm_fallback_provider: Optional[Literal["ollama", "none"]] = "ollama"
     llm_retries: int = 2
     llm_retry_delay_seconds: float = 3.0
-    # A call that takes longer than this is abandoned, so one stuck request cannot freeze a run.
-    # The local model is slower (CPU), so it gets more time.
-    llm_timeout_seconds: float = 60.0
-    ollama_timeout_seconds: float = 180.0
 
     # Agent behaviour
     default_country: str = "in"  # only used if the planner LLM is unavailable

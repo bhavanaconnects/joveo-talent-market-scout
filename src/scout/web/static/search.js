@@ -1,5 +1,5 @@
 // New market search form.
-import {h, api, icon, head, btn, act, toast, note} from './lib.js';
+import {h, api, head, btn, act, toast, note} from './lib.js';
 
 const segmented = (name, label, options, hint) => h('fieldset', {class: 'field segmented'}, h('legend', {}, label),
   h('div', {class: 'seg'}, [['', 'Not specified'], ...options.map(o => [o, o])].map(([value, text], i) => {
@@ -8,7 +8,7 @@ const segmented = (name, label, options, hint) => h('fieldset', {class: 'field s
   })), hint && h('small', {}, hint));
 
 const NEXT = [
-  ['Understand', 'The assistant checks your request and asks about anything vague.'],
+  ['Understand', 'The agent checks your request and asks about anything vague.'],
   ['Plan', 'It drafts a search plan. You review and approve it before anything is fetched.'],
   ['Collect', 'Job postings are fetched, de-duplicated and filtered for relevance.'],
   ['Analyze', 'Python counts skills, salaries and employers. The AI only interprets.'],
@@ -25,7 +25,7 @@ export function searchForm() {
   }},
     h('h2', {class: 'panel-title'}, 'What do you want to hire for?'),
     h('div', {class: 'form-grid'}, text('role', 'Job role', {placeholder: 'Data Analyst', autofocus: true}), text('location', 'Location', {placeholder: 'Bangalore'})),
-    note('info', 'Leave out anything you are unsure about. The assistant will ask before it searches.'),
+    note('info', 'Leave out anything you are unsure about. The agent will ask before it searches.'),
     segmented('experience_level', 'Experience level', ['Entry-level', 'Mid-level', 'Senior', 'Lead']),
     segmented('work_mode', 'Work mode', ['remote', 'hybrid', 'on-site', 'any']),
     h('div', {class: 'form-grid'}, text('currency', 'Salary currency (optional)', {placeholder: 'INR', maxlength: 3, style: 'text-transform:uppercase'}, 'ISO code such as INR or USD.')),

@@ -68,25 +68,49 @@ def _serve(page, runs_body, run_body=None, status=200):
     page.route("**/*", handle)
 
 
-def test_assistant_shows_the_real_conversation_and_empty_and_error_states():
-    waiting = {**run, "status": "clarification", "pause": {"type": "clarification", "round": 1, "questions": ["Which discipline?"]},
-               "clarifications": [{"question": "Whole state or a city?", "answer": "Austin"}], "postings": None, "outlook": None, "updated_at": "2026"}
+def _waiting(status, pause, **extra):
+    return {**run, "status": status, "pause": pause, "clarifications": [], "postings": None, "outlook": None, "updated_at": "2026", **extra}
+
+
+def test_paused_runs_ask_for_input_on_the_run_page_and_there_is_no_assistant_page():
+    questions = _waiting("clarification", {"type": "clarification", "round": 1, "questions": ["Which discipline?"]})
     with sync_api.sync_playwright() as p:
         browser = p.chromium.launch()
         page, errors = browser.new_page(viewport={"width": 1280, "height": 900}), []
         page.on("pageerror", lambda e: errors.append(str(e)))
-        _serve(page, [waiting], waiting)
-        page.goto("http://x.test/#/assistant/x")
-        page.wait_for_selector(".thread")
+        _serve(page, [questions], questions)
+        page.goto("http://x.test/#/run/x")
+        page.wait_for_selector(".composer")
         text = page.inner_text("main")
-        assert "Whole state or a city?" in text and "Austin" in text and "Which discipline?" in text
-        assert page.inner_text("#nav-badge") == "1"  # one run waits for the user
+        assert "Which discipline?" in text and page.get_by_text("Send answers").count() == 1
+        nav = page.inner_text("#nav")
+        assert "AI Assistant" not in nav and page.inner_text("#nav-badge") == "1"  # the badge sits on Dashboard now
+        assert not errors
+        browser.close()
+
+        browser = p.chromium.launch()
+        page = browser.new_page()
+        plan = _waiting("plan_approval", {"type": "plan_approval", "attempt": 1, "plan": {"title_variants": ["data analyst"], "location": "Chennai", "country": "in"}})
+        _serve(page, [plan], plan)
+        page.goto("http://x.test/#/run/x")
+        page.wait_for_selector(".composer")
+        assert page.get_by_text("Approve and search").count() == 1 and page.get_by_text("Reject plan").count() == 1
+        assert page.input_value("#plan-location") == "Chennai"
+        browser.close()
+
+        browser = p.chromium.launch()
+        page = browser.new_page()
+        stopped = _waiting("interrupted", None, error="server restarted")
+        _serve(page, [stopped], stopped)
+        page.goto("http://x.test/#/run/x")
+        page.wait_for_selector(".panel")
+        assert page.get_by_text("Resume run").count() == 1
         browser.close()
 
         browser = p.chromium.launch()
         page = browser.new_page()
         _serve(page, [])
-        for name, expected in (("", "No searches yet"), ("assistant", "No conversations yet"), ("reports", "No reports yet")):
+        for name, expected in (("", "No searches yet"), ("reports", "No reports yet")):
             page.goto("http://x.test/#/" + name)
             page.wait_for_selector(".empty")
             assert expected in page.inner_text("main"), name
@@ -99,4 +123,22 @@ def test_assistant_shows_the_real_conversation_and_empty_and_error_states():
         page.wait_for_selector(".error-panel")
         assert "boom" in page.inner_text("main") and page.get_by_text("Try again").count() == 1
         browser.close()
-    assert not errors, errors
+
+
+def test_a_working_run_does_not_redraw_when_nothing_changed():
+    """The run page polls while a run is working; it must not rebuild (blink) unless the data changed."""
+    working = _waiting("running", None, step="fetch_postings", notes=["Planner ready."])
+    calls = []
+    with sync_api.sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page()
+        _serve(page, [working], working)
+        page.on("request", lambda r: calls.append(r.url) if r.url.endswith("/api/runs/x") else None)
+        page.goto("http://x.test/#/run/x")
+        page.wait_for_selector(".spinner")
+        page.evaluate("document.querySelector('.spinner').__kept = true")  # a property, so the page's HTML is unchanged
+        page.wait_for_timeout(6500)  # more than two poll cycles
+        assert len(calls) >= 3, calls  # it really did poll
+        assert page.evaluate("document.querySelector('.spinner').__kept === true")  # and did not rebuild
+        assert page.locator(".pulse-dot, .spinner").count() >= 1
+        browser.close()

@@ -48,7 +48,6 @@ def invoke_structured(
         msgs = list(messages)
         reason, last_kind = "unknown", OTHER
         for attempt in range(retries + 1):
-            started = time.perf_counter()
             try:
                 out = model.with_structured_output(schema).invoke(msgs)
                 if isinstance(out, schema):
@@ -57,16 +56,12 @@ def invoke_structured(
                     value = schema.model_validate(out)
                 else:
                     raise ValueError("model returned no structured output")
-                logger.info("%s: %s model answered in %.1fs (attempt %d).", label, role,
-                            time.perf_counter() - started, attempt + 1)
                 if attempt or role == "fallback":
                     notes.append(f"{label}: succeeded on {role} model, attempt {attempt + 1}.")
                 return StructuredResult(value, notes)
             except Exception as exc:  # noqa: BLE001 - provider errors vary widely
                 reason = describe_error(exc)
                 last_kind = classify_llm_error(exc)
-                logger.warning("%s: %s model failed after %.1fs (%s).", label, role,
-                               time.perf_counter() - started, reason)
                 if last_kind == DAILY:  # retrying cannot help and only burns more quota
                     break
                 if last_kind == OTHER:  # bad/empty output: ask again with a repair hint

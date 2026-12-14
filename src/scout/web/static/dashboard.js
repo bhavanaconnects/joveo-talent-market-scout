@@ -3,7 +3,7 @@ import {h, api, runs, clearFailedRuns, toast, icon, card, head, btn, empty, erro
 import {bars, donut} from './charts.js';
 import {intelligence} from './run.js';
 
-const target = r => needsYou(r.status) ? `#/assistant/${r.id}` : r.status === 'completed' ? `#/run/${r.id}` : `#/run/${r.id}`;
+const target = r => needsYou(r.status) ? `#/run/${r.id}` : r.status === 'completed' ? `#/run/${r.id}` : `#/run/${r.id}`;
 
 /** Searchable table of recent runs. */
 export function runsTable(all, {limit = 8} = {}) {
@@ -17,7 +17,7 @@ export function runsTable(all, {limit = 8} = {}) {
       h('td', {class: 'num'}, r.postings == null ? '—' : num(r.postings)),
       h('td', {}, r.outlook ? badge(r.outlook, 'info') : h('span', {class: 'muted'}, '—')),
       h('td', {class: 'muted'}, ago(r.updated_at) || '—'),
-      h('td', {class: 'end'}, r.status === 'completed' ? btn('Report', {href: `#/report/${r.id}`, variant: 'ghost sm'}) : needsYou(r.status) ? btn('Respond', {href: `#/assistant/${r.id}`, variant: 'sm'}) : null))));
+      h('td', {class: 'end'}, r.status === 'completed' ? btn('Report', {href: `#/report/${r.id}`, variant: 'ghost sm'}) : needsYou(r.status) ? btn('Respond', {href: `#/run/${r.id}`, variant: 'sm'}) : null))));
     wrap.replaceChildren(h('table', {}, h('thead', {}, h('tr', {}, ['Search', 'Status', 'Postings', 'Outlook', 'Updated', ''].map((t, i) => h('th', {class: i === 2 ? 'num' : ''}, t)))), body));
   };
   const input = h('input', {id: 'search', type: 'search', placeholder: 'Filter by role or city (Ctrl+K)', 'aria-label': 'Filter searches', oninput: e => draw(e.target.value)});
@@ -41,7 +41,7 @@ export async function dashboard() {
   const outlookItems = Object.entries(outlookCounts).map(([name, count]) => ({name, count, pct: Math.round(count / Object.values(outlookCounts).reduce((a, b) => a + b, 0) * 100)}));
   const perSearch = done.filter(r => r.postings != null).sort((a, b) => b.postings - a.postings).map(r => ({name: title(r), count: r.postings, pct: r.postings}));
 
-  const attention = card('Needs your attention', waiting.length ? h('div', {class: 'list'}, waiting.map(r => h('a', {class: 'row link', href: `#/assistant/${r.id}`},
+  const attention = card('Needs your attention', waiting.length ? h('div', {class: 'list'}, waiting.map(r => h('a', {class: 'row link', href: `#/run/${r.id}`},
     h('div', {}, h('div', {class: 'row-title'}, title(r)), h('small', {}, ago(r.updated_at))), statusBadge(r.status), icon('arrow'))))
     : h('div', {class: 'calm'}, icon('checkCircle'), h('div', {}, h('strong', {}, 'You are all caught up'), h('p', {class: 'muted'}, active.length ? `${active.length} search${active.length > 1 ? 'es are' : ' is'} running in the background.` : 'No search is waiting for an answer.'))));
 

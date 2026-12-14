@@ -1,4 +1,4 @@
-// Everything where the agent talks to the person: progress, clarification, plan approval, conversation thread.
+// Where the agent talks to the person: progress, clarification, plan approval and resume.
 import {h, api, icon, card, btn, note, toast, act, title, statusBadge, badge} from './lib.js';
 
 export const refresh = () => dispatchEvent(new Event('scout:refresh'));
@@ -19,45 +19,11 @@ export function stepper(run) {
       h('span', {class: 'dot'}, i < at ? icon('check') : i + 1), h('span', {}, name))));
 }
 
-const progressSig = run => `${stageIndex(run.step)}|${(run.notes || []).length}`;
-
 export function progressPanel(run) {
   const at = stageIndex(run.step);
-  const panel = card('', h('div', {class: 'progress-head'}, h('div', {class: 'spinner', 'aria-hidden': 'true'}),
+  return card('', h('div', {class: 'progress-head'}, h('div', {class: 'spinner', 'aria-hidden': 'true'}),
     h('div', {}, h('h2', {class: 'panel-title flush'}, STAGES[at][1] + '…'), h('p', {class: 'muted'}, 'This page updates on its own. You can leave and come back; the run keeps going.'))),
-    stepper(run), activityLog(run));
-  Object.assign(panel.dataset, {live: run.id, stage: String(at), sig: progressSig(run)});
-  return panel;
-}
-
-/**
- * Bring an already-visible progress panel up to date WITHOUT rebuilding it. Rebuilding on every poll
- * restarted the spinner animation and collapsed the activity log the person had open.
- * Returns true if anything changed.
- */
-export function updateProgress(panel, run) {
-  const sig = progressSig(run);
-  if (panel.dataset.sig === sig) return false; // nothing new: touch nothing
-  const at = stageIndex(run.step);
-  if (panel.dataset.stage !== String(at)) {
-    panel.querySelector('.panel-title').textContent = STAGES[at][1] + '…';
-    panel.querySelector('.stepper').replaceWith(stepper(run));
-    panel.dataset.stage = String(at);
-  }
-  const fresh = activityLog(run), old = panel.querySelector('.log');
-  if (fresh) {
-    if (old) { fresh.open = old.open; old.replaceWith(fresh); } // keep it open or closed as the person left it
-    else panel.append(fresh);
-  }
-  panel.dataset.sig = sig;
-  return true;
-}
-
-export function activityLog(run) {
-  const notes = run.notes || [];
-  if (!notes.length) return false;
-  return h('details', {class: 'log', open: run.status === 'running'}, h('summary', {}, `Activity log (${notes.length})`),
-    h('ul', {}, notes.map(n => h('li', {}, n))));
+    stepper(run));
 }
 
 async function send(box, run, path, body, success) {
@@ -65,11 +31,11 @@ async function send(box, run, path, body, success) {
 }
 
 /** Questions the agent needs answered before it searches. */
-export function clarification(run, {embedded = false} = {}) {
+export function clarification(run) {
   const {round, questions = []} = run.pause;
   const inputs = questions.map((q, i) => h('textarea', {rows: 2, id: `q${round}-${i}`, placeholder: 'Type your answer. Leave blank to let the agent decide.'}));
-  const box = h('div', {class: embedded ? 'composer' : 'panel composer'},
-    !embedded && h('h2', {class: 'panel-title'}, `Clarification round ${round}`),
+  const box = h('div', {class: 'panel composer'},
+    h('h2', {class: 'panel-title'}, `Clarification round ${round}`),
     questions.map((q, i) => h('div', {class: 'field'}, h('label', {for: `q${round}-${i}`}, q), inputs[i])),
     h('div', {class: 'actions'}, btn('Send answers', {onclick: () => send(box, run, 'clarify', {round, answers: inputs.map(i => i.value)}, 'Answers sent. The agent is continuing.')}, 'arrow')));
   return box;
@@ -86,7 +52,7 @@ const PLAN_FIELDS = [
 ];
 
 /** Review (and optionally edit) the search plan, then approve or reject it. */
-export function approval(run, {embedded = false} = {}) {
+export function approval(run) {
   const plan = run.pause.plan || {}, attempt = run.pause.attempt, inputs = {};
   const initial = k => [plan[k]].flat().filter(v => v != null).join(', ');
   const changes = () => Object.fromEntries(Object.entries(inputs)
@@ -103,8 +69,8 @@ export function approval(run, {embedded = false} = {}) {
   });
   drawChips();
 
-  const box = h('div', {class: embedded ? 'composer' : 'panel composer'},
-    !embedded && h('h2', {class: 'panel-title'}, 'Review the search plan'),
+  const box = h('div', {class: 'panel composer'},
+    h('h2', {class: 'panel-title'}, 'Review the search plan'),
     h('p', {class: 'muted'}, 'Nothing is fetched until you approve. Change any field below and approve to use your version.'),
     run.pause.error && note('warn', run.pause.error, 'The last reply was not accepted'),
     h('div', {class: 'form-grid'}, fields), chips,
@@ -118,38 +84,6 @@ export const retryPanel = run => {
   const box = h('div', {class: 'panel'});
   box.append(note('bad', run.error || 'This run stopped before it finished.', 'Run stopped'),
     h('div', {class: 'actions'}, btn('Resume run', {onclick: () => send(box, run, 'retry', {}, 'Run resumed.')}, 'refresh')));
-  return box;
-};
-
-// conversation thread (AI Assistant)
-const msg = (who, ...kids) => h('div', {class: `msg ${who}`},
-  h('div', {class: 'avatar', 'aria-hidden': 'true'}, icon(who === 'agent' ? 'sparkle' : 'user')),
-  h('div', {class: 'bubble'}, kids));
-
-export function thread(run) {
-  const r = run.request || {}, out = [];
-  const facts = [r.experience_level, r.work_mode, r.currency].filter(Boolean);
-  out.push(msg('user', h('p', {}, `Find the talent market for ${r.role || 'a role'}${r.location ? ' in ' + r.location : ''}.`),
-    facts.length > 0 && h('div', {class: 'chips'}, facts.map(f => h('span', {class: 'chip'}, f)))));
-  const qa = run.clarifications?.length ? run.clarifications : (run.brief?.run_notes?.questions_and_answers || []);
-  for (const {question, answer} of qa) {
-    out.push(msg('agent', h('p', {}, question)));
-    out.push(msg('user', h('p', {}, answer || 'No answer given.')));
-  }
-  const s = run.status;
-  if (s === 'clarification') out.push(msg('agent', h('p', {}, 'I need a little more detail before I search.'), clarification(run, {embedded: true})));
-  else if (s === 'plan_approval') out.push(msg('agent', h('p', {}, 'Here is the search I plan to run.'), approval(run, {embedded: true})));
-  else if (s === 'running') out.push(msg('agent', h('p', {}, STAGES[stageIndex(run.step)][1] + '…'), stepper(run)));
-  else if (s === 'completed') out.push(msg('agent', h('p', {}, run.brief?.summary || 'The analysis is complete.'),
-    h('div', {class: 'actions'}, btn('Open report', {href: `#/report/${run.id}`}, 'file'), btn('See market data', {href: `#/run/${run.id}`, variant: 'ghost'}, 'chart'))));
-  else if (s === 'error' || s === 'interrupted') out.push(msg('agent', note('bad', run.error || 'This run stopped before it finished.', 'Run stopped'), retryPanelActions(run)));
-  else out.push(msg('agent', h('p', {}, s === 'rejected' ? 'You rejected the plan, so nothing was searched.' : 'This run did not produce a report.'),
-    h('div', {class: 'actions'}, btn('Start a new search', {href: '#/new'}, 'plus'))));
-  return h('div', {class: 'thread'}, out, activityLog(run));
-}
-const retryPanelActions = run => {
-  const box = h('div', {class: 'actions'});
-  box.append(btn('Resume run', {onclick: () => send(box, run, 'retry', {}, 'Run resumed.')}, 'refresh'));
   return box;
 };
 
