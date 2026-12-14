@@ -1,75 +1,77 @@
-# Talent market brief: Engineer in Texas
+# Talent market brief: software engineer in Austin
 
-_Generated 2026-12-13 10:14 UTC | 301 postings analysed (last 30 days) | overall confidence: **High**_
+_Generated 2026-12-14 12:07 UTC | 91 postings analysed (last 30 days) | overall confidence: **Medium**_
 
 ## Summary
 
-The talent market for Engineer in Texas features 301 relevant postings observed over the past 30 days. Among disclosures, the median annual salary is USD 120,000, with top employers like Jobot and Elastic driving active volume.
+The market for software engineer in Austin features 91 relevant postings analyzed over the last 30 days. Compensation data shows a median annual salary of USD 168,250 among disclosing postings, while senior roles dominate the titles.
 
-## Hiring outlook: Competitive
+## Hiring outlook: Hard to fill
 
-The hiring outlook is Competitive because the role scored 4 of 7 possible points (57%) across 4 signals.
+The hiring outlook is Hard to fill based on a score of 5 of 7 possible points across 4 signals.
 
-_Confidence in this outlook: **Medium**. Score 4 of 7._
+_Confidence in this outlook: **Medium**. Score 5 of 7._
 
 ## Key insights
 
-1. **[High]** 301 relevant postings for Engineer in Texas were analysed (posted within the last 30 days).
-   - *Why it matters:* With 301 relevant postings, employers face an active market requiring clear differentiation to attract applicants.
-   - *Evidence:* 301 postings; sample ids: 5998255657, 6000049550, 5998766548, 5996272928, 5996272942 (+195 more)
-   - *Confidence basis:* 301 relevant postings (High needs 100+, Medium 30+).
-2. **[High]** 128 of 301 dated postings (42.5%) were posted in the last 7 days; the median posting is 8.8 days old.
-   - *Evidence:* 301 postings; sample ids: 5998255657, 6000049550, 5998766548, 5996272928, 5996272942 (+123 more)
-   - *Confidence basis:* 301 relevant postings (High needs 100+, Medium 30+).
-3. **[High]** Among the 90 postings that disclose pay, the median annual salary is USD 120,000 and the middle 50% earn USD 105,875 to USD 137,500.
-   - *Why it matters:* Budgeting around the median annual salary of USD 120,000 will help keep offers competitive within the middle 50% range.
-   - *Evidence:* 90 postings; sample ids: 5998255657, 5998766548, 5996272928, 5996272942, 5998255653 (+85 more)
-   - *Confidence basis:* 90 disclosed salaries (High needs 30+, Medium 10+). Only 29.9% of postings disclose pay; employers that publish salaries may not represent the whole market.
-4. **[High]** 90 of 301 postings (29.9%) state a real salary; 211 more carried only an API-estimated figure and were not counted.
-   - *Evidence:* 301 postings; sample ids: 5998255657, 5998766548, 5996272928, 5996272942, 5998255653 (+85 more)
-   - *Confidence basis:* Only 29.9% of postings disclose pay; employers that publish salaries may not represent the whole market.
-5. **[Medium]** The most requested technical skills are DevOps (4.3%), Machine learning (4%), cloud-native products (4%), back-end (3.7%), front-end (3.7%), as a share of the 301 postings with a description. The most requested professional skills are Teamwork (10.6%), design (3.7%), Communication (2.3%).
-   - *Why it matters:* Because DevOps and Machine learning are top requests on a directional basis, incorporating these technical skills can refine candidate screening.
-   - *Evidence:* 301 postings; sample ids: 5996272928, 5996272942, 5996272950, 5996272888, 5996272929 (+21 more)
-   - *Confidence basis:* 301 postings with descriptions (High needs 50+, Medium 20+). Descriptions are short (median 500 characters), likely a snippet of the full advert, so skill percentages are probably understated.
-6. **[High]** 119 employers posted the 301 postings that name one; the most active are Jobot (29), Elastic (18), Gpac (16), and the top 5 account for 30.9% of all postings.
-   - *Evidence:* 301 postings; sample ids: 5997827008, 5998933274, 5985777904, 5998472959, 5985592575 (+88 more)
-   - *Confidence basis:* 301 of 301 postings name an employer.
-7. **[Medium]** Seniority as written in job titles: Mid / not stated in title 68.8%, Senior / lead 28.6%, Entry-level 1.3%, Management 1.3%.
-   - *Evidence:* 301 postings; sample ids: 5996272928, 5996272942, 5996272950, 5996272888, 5996272929 (+85 more)
-   - *Confidence basis:* Seniority is inferred from words in the title, so it is approximate. 301 relevant postings (High needs 100+, Medium 30+).
-8. **[Medium]** 19.9% of postings state a work mode in their text (Remote 7.6%, On-site 6.3%, Hybrid 6%); the rest do not say.
-   - *Evidence:* 301 postings; sample ids: 5980667288, 5990049370, 5990799843, 5990797242, 5990800745 (+55 more)
+1. **[Medium]** 91 relevant postings for software engineer in Austin were analysed (posted within the last 30 days).
+   - *Why it matters:* Employer demand is visible through 91 relevant postings, showing solid hiring interest in Austin.
+   - *Evidence:* 91 postings; sample ids: 5996272974, 5996272946, 5975947797, 5977900144, 5994772344 (+86 more)
+   - *Confidence basis:* 91 relevant postings (High needs 100+, Medium 30+).
+2. **[Medium]** 33 of 91 dated postings (36.3%) were posted in the last 7 days; the median posting is 7 days old.
+   - *Why it matters:* Recent posting activity indicates steady market momentum with 33 dated postings from the last 7 days.
+   - *Evidence:* 91 postings; sample ids: 5996272974, 5996272946, 5994772344, 5996233668, 5994422570 (+28 more)
+   - *Confidence basis:* 91 relevant postings (High needs 100+, Medium 30+).
+3. **[Medium]** Among the 16 postings that disclose pay, the median annual salary is USD 168,250 and the middle 50% earn USD 135,000 to USD 191,000.
+   - *Why it matters:* Salary expectations should align with the median annual salary of USD 168,250.
+   - *Evidence:* 16 postings; sample ids: 5996272974, 5996272946, 5975947797, 5994422570, 5968756436 (+11 more)
+   - *Confidence basis:* 16 disclosed salaries (High needs 30+, Medium 10+). Only 17.6% of postings disclose pay; employers that publish salaries may not represent the whole market.
+4. **[Medium]** 16 of 91 postings (17.6%) state a real salary; 75 more carried only an API-estimated figure and were not counted.
+   - *Why it matters:* Only 16 postings state a real salary, limiting direct compensation comparisons.
+   - *Evidence:* 91 postings; sample ids: 5996272974, 5996272946, 5975947797, 5994422570, 5968756436 (+11 more)
+   - *Confidence basis:* Only 17.6% of postings disclose pay; employers that publish salaries may not represent the whole market.
+5. **[Medium]** The most requested technical skills are C++ (6.6%), Java (5.5%), Search AI (5.5%), Linux (4.4%), Python (4.4%), as a share of the 91 postings with a description. The most requested professional skills are Teamwork (14.3%), Communication (3.3%), Problem solving (3.3%).
+   - *Why it matters:* C++ is the top technical skill, appearing in 6.6% of postings with a description.
+   - *Evidence:* 91 postings; sample ids: 5994422570, 5996234281, 5989975507, 5993735106, 5989978241 (+13 more)
+   - *Confidence basis:* 91 postings with descriptions (High needs 50+, Medium 20+). Descriptions are short (median 500 characters), likely a snippet of the full advert, so skill percentages are probably understated.
+6. **[Medium]** 59 employers posted the 91 postings that name one; the most active are Elastic (12), Emerson (4), Oracle Corporation (4), and the top 5 account for 28.6% of all postings.
+   - *Why it matters:* Hiring competition is distributed among 59 employers, with Elastic leading at 12 postings.
+   - *Evidence:* 91 postings; sample ids: 5996234281, 5989973342, 5993502432, 5983861164, 5983862005 (+21 more)
+   - *Confidence basis:* 91 of 91 postings name an employer.
+7. **[Medium]** Seniority as written in job titles: Senior / lead 57.1%, Mid / not stated in title 39.6%, Management 2.2%, Entry-level 1.1%.
+   - *Why it matters:* Seniority requirements are high, with senior or lead titles representing 57.1% of postings.
+   - *Evidence:* 91 postings; sample ids: 5996272974, 5996272946, 5996233668, 5994422570, 5994772126 (+49 more)
+   - *Confidence basis:* Seniority is inferred from words in the title, so it is approximate. 91 relevant postings (High needs 100+, Medium 30+).
+8. **[Medium]** 17.6% of postings state a work mode in their text (On-site 7.7%, Hybrid 5.5%, Remote 4.4%); the rest do not say.
+   - *Why it matters:* Most postings omit work mode, though 7.7% explicitly specify on-site arrangements.
+   - *Evidence:* 91 postings; sample ids: 5977900144, 5996234281, 5998555187, 5991300544, 5989972318 (+11 more)
    - *Confidence basis:* Work mode is read from keywords in the posting text, so it is approximate.
-9. **[Medium]** The hiring outlook is Competitive. Score 4 of 7 possible points (57%) across 4 signals.
-   - *Evidence:* 301 postings; sample ids: 5998255657, 6000049550, 5998766548, 5996272928, 5996272942 (+195 more)
-   - *Confidence basis:* 301 postings and 4 usable signals. Capped below High because the outlook infers hiring difficulty from demand-side data only.
+9. **[Medium]** The hiring outlook is Hard to fill. Score 5 of 7 possible points (71%) across 4 signals.
+   - *Why it matters:* Recruiting will require competitive offers given the Hard to fill market conditions.
+   - *Evidence:* 91 postings; sample ids: 5996272974, 5996272946, 5975947797, 5977900144, 5994772344 (+86 more)
+   - *Confidence basis:* 91 postings and 4 usable signals. Capped below High because the outlook infers hiring difficulty from demand-side data only.
 
 ## Recommendations
 
-- **Suggested job title:** Software Engineer
-  - Titles seen: Software Engineer (90), Mechanical Engineer (79), Civil Engineer (75), Engineer (57)
-- **Salary band (annual):** USD 105,875 to USD 137,500; median USD 120,000 (High confidence). Middle 50% of 90 disclosed annual salaries (USD). 2 figure(s) were converted from hourly or monthly pay.
-- **Lead the job description with:** DevOps, Machine learning, cloud-native products, back-end, front-end
-- **Why:** Software Engineer is chosen as the title due to having the highest posting count of 90, and the lead skills reflect the top requested technical proficiencies in the data.
-- Many employers are chasing the same profile, so pay and the quality of the job advert matter.
+- **Suggested job title:** software engineer
+  - Titles seen: software engineer (91)
+- **Salary band (annual):** USD 135,000 to USD 191,000; median USD 168,250 (Medium confidence). Middle 50% of 16 disclosed annual salaries (USD).
+- **Lead the job description with:** C++, Java, Search AI, Linux, Python
+- **Why:** The suggested title aligns directly with the 91 available postings, and the lead skills reflect the top technical competencies requested by employers.
+- Expect a long time-to-hire or a premium on pay.
 
 ## Run notes
 
 **Questions asked and answers given**
-- Q: What engineering discipline are you looking for, such as Software, Mechanical, or Civil?
-  - A: (no answer)
-- Q: Which specific city in Texas would you like to search for?
-  - A: (no answer)
-- Q: What engineering discipline are you looking for, such as Software, Mechanical, or Civil?
-  - A: (no answer)
-- Q: Which specific city in Texas would you like to search for?
-  - A: (no answer)
+- Q: What engineering discipline are you looking for (e.g., Software, Mechanical, Civil)?
+  - A: software
+- Q: Which city in Texas would you like to search in?
+  - A: austin
 
-**Postings:** 400 fetched, 46 duplicates removed, 301 relevant postings analysed.
+**Postings:** 100 fetched, 2 duplicates removed, 91 relevant postings analysed.
 
 **Searches**
-- Round 0: 301 relevant of 354 candidates; location Texas, last 30 days; titles: Engineer, Software Engineer, Mechanical Engineer, Civil Engineer
+- Round 0: 91 relevant of 98 candidates; location Austin, last 30 days; titles: software engineer, software developer, backend engineer, full stack developer
 
 **Assumptions**
 - All postings in a run come from one Adzuna country and therefore one currency (USD); no currency conversion is performed and currencies are never mixed.
@@ -81,31 +83,31 @@ _Confidence in this outlook: **Medium**. Score 4 of 7._
 - An LLM also read the postings in batches; a skill it proposed was kept only if that posting's text supports it, then counted with the curated list.
 
 **Other notes**
-- ClarityAssessment: succeeded on primary model, attempt 2.
-- Clarification limit (2 rounds) reached; proceeding with the best available interpretation: role 'Engineer', location 'Texas'.
+- Applied your saved preference(s) from earlier runs: work mode = hybrid, experience level = Senior.
 - User approved the search plan.
-- BatchSkills: succeeded on primary model, attempt 3.
-- BatchSkills: succeeded on primary model, attempt 2.
 
 ## Limitations
 
 - Adzuna lists job adverts, not hires or candidate supply: this brief describes employer demand.
 - Postings are the results the API returned for the searched titles and date window, not a random sample of the market.
-- Adzuna reported about 34791 matching listings in the last search round (counts can overlap across title variants); 301 relevant unique postings were analysed.
-- Only 29.9% of postings disclose salary; the statistics describe that subset only.
+- Adzuna reported about 1077 matching listings in the last search round (counts can overlap across title variants); 91 relevant unique postings were analysed.
+- Only 17.6% of postings disclose salary; the statistics describe that subset only.
 - Descriptions are short (median 500 characters), probably a snippet of the full advert; skill frequencies are likely understated and skills outside the tracked list are not counted.
+- Requested experience level 'Senior' cannot be filtered in the jobs API; the seniority mix shows what postings state in their titles instead.
+- Requested work mode 'hybrid' cannot be filtered in the jobs API; the work-mode mix is based on keywords in the posting text.
 
 ## Sources
 
-All 301 analysed postings are listed in the JSON report. First 10:
+All 91 analysed postings are listed in the JSON report. First 10:
 
-- `5998255657` Subsea Engineer | Momentum Power Corporation | Woodside, Houston | https://www.adzuna.com/details/5998255657?utm_medium=api&utm_source=0ef72d5b
-- `6000049550` Fire Protection Engineer | Obrien Engineering Inc | Addison, Dallas | https://www.adzuna.com/details/6000049550?utm_medium=api&utm_source=0ef72d5b
-- `5998766548` Instrumental & Control Engineer | Momentum Power Corporation | Woodside, Houston | https://www.adzuna.com/details/5998766548?utm_medium=api&utm_source=0ef72d5b
-- `5996272928` Confluent - Principal Engineer | IBM | Austin, Travis County | https://www.adzuna.com/land/ad/5996272928?se=HFYzyd328RGcAfCyj9Z6Fg&utm_medium=api&utm_source=0ef72d5b&v=BF1E42D05BD5512307E2C5C7BE87C7C4DD19884B
-- `5996272942` Confluent - Principal Engineer | IBM | Dallas, Texas | https://www.adzuna.com/land/ad/5996272942?se=HFYzyd328RGcAfCyj9Z6Fg&utm_medium=api&utm_source=0ef72d5b&v=CDC3823E551A121D7AB861BDD93896FD30621FB3
-- `5998255653` Neutronics Core Design Engineer | Momentum Power Corporation | Woodside, Houston | https://www.adzuna.com/details/5998255653?utm_medium=api&utm_source=0ef72d5b
-- `5998255698` Systems Safety Integration Engineer | Momentum Power Corporation | Woodside, Houston | https://www.adzuna.com/details/5998255698?utm_medium=api&utm_source=0ef72d5b
-- `5996272950` Confluent - Senior Principal Engineer | IBM | Dallas, Texas | https://www.adzuna.com/land/ad/5996272950?se=HFYzyd328RGcAfCyj9Z6Fg&utm_medium=api&utm_source=0ef72d5b&v=BBE6BA6E7ADD030CDF3DEBD483ACEBDA699864EC
-- `5996272888` Confluent - Senior Principal Engineer | IBM | Austin, Travis County | https://www.adzuna.com/land/ad/5996272888?se=HFYzyd328RGcAfCyj9Z6Fg&utm_medium=api&utm_source=0ef72d5b&v=DA82D0F514367032F8012F02295021B95214F72A
-- `5996272929` Confluent - Principal Engineer - AI Productivity | IBM | Austin, Travis County | https://www.adzuna.com/land/ad/5996272929?se=HFYzyd328RGcAfCyj9Z6Fg&utm_medium=api&utm_source=0ef72d5b&v=EC84942DE22C67116D9DBEFC765B3870B92E3AB1
+- `5996272974` Confluent - Staff Software Engineer - Infrastructure | IBM | Austin, Travis County | https://www.adzuna.com/land/ad/5996272974?se=1O8Y6rb38RGaSoDw4Q31Ug&utm_medium=api&utm_source=0ef72d5b&v=96E9191A544DCEB7979027C4FDFF5A0AE27FFAC3
+- `5996272946` Confluent Senior Software Engineer II, Secure Compute | IBM | Austin, Travis County | https://www.adzuna.com/land/ad/5996272946?se=1O8Y6rb38RGaSoDw4Q31Ug&utm_medium=api&utm_source=0ef72d5b&v=94B383DE8325A9C39CCF333A8B7EE119C0489865
+- `5975947797` Software Engineer | Jobot | Austin, Travis County | https://www.adzuna.com/land/ad/5975947797?se=1O8Y6rb38RGaSoDw4Q31Ug&utm_medium=api&utm_source=0ef72d5b&v=552896D87FD9D60CFF2150A35E2C623E5F495EBB
+- `5977900144` Full Stack Software Engineer (part-time work from home) - AI Trainer | DataAnnotation | Austin, Travis County | https://www.adzuna.com/land/ad/5977900144?se=1O8Y6rb38RGaSoDw4Q31Ug&utm_medium=api&utm_source=0ef72d5b&v=7B37A4C6FD9A9EDC5C5FBCE69428BACB58131F4E
+- `5994772344` Architect Software Engineer | Housecall Pro | Bee Cave, Travis County | https://www.adzuna.com/land/ad/5994772344?se=1O8Y6rb38RGaSoDw4Q31Ug&utm_medium=api&utm_source=0ef72d5b&v=C11A5FAE4B6AAFF39AF06DC56F21F5CA57700F16
+- `5996233668` Staff Software Engineer | dbt Labs | Bee Cave, Travis County | https://www.adzuna.com/land/ad/5996233668?se=1O8Y6rb38RGaSoDw4Q31Ug&utm_medium=api&utm_source=0ef72d5b&v=3DEFFA7812012CFBA687245655CD15B220ED94EE
+- `5994422570` Principal Software Engineer | Jobot | Austin, Travis County | https://www.adzuna.com/land/ad/5994422570?se=1O8Y6rb38RGaSoDw4Q31Ug&utm_medium=api&utm_source=0ef72d5b&v=63B44792F286656440A774E891C2791392ECF23C
+- `5996234281` Java Software Engineer | Charles Schwab | Bee Cave, Travis County | https://www.adzuna.com/land/ad/5996234281?se=1O8Y6rb38RGaSoDw4Q31Ug&utm_medium=api&utm_source=0ef72d5b&v=6B23EBF7B3E6CA10ED4D4CC0117ACDF812452A3F
+- `5994772126` Senior Staff Software Engineer | Housecall Pro | Bee Cave, Travis County | https://www.adzuna.com/land/ad/5994772126?se=1O8Y6rb38RGaSoDw4Q31Ug&utm_medium=api&utm_source=0ef72d5b&v=B14081EA222F3655A8E80195BA2BD0D1AD89608E
+- `5988225894` Senior Software Engineer, Orchestration | dbt Labs | Bee Cave, Travis County | https://www.adzuna.com/land/ad/5988225894?se=1O8Y6rb38RGaSoDw4Q31Ug&utm_medium=api&utm_source=0ef72d5b&v=40AC158D593C42797A60AA3CA9BF05CACFA93097
+
