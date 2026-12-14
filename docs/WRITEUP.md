@@ -1,42 +1,43 @@
-# Talent Market Scout Agent: Write-up
+# Talent Market Scout Agent
 
-A human-in-the-loop agent built with Python, LangGraph and LangChain. It turns a hiring request into an evidence-backed talent market brief from real Adzuna job postings.
+A human-in-the-loop agent, built with Python, LangGraph and LangChain, that turns a hiring request into an evidence-backed talent market brief from real Adzuna job postings.
 
-## 1. Architecture
+## Architecture
 
-One `StateGraph` over a typed `ScoutState` (`TypedDict`). The state holds the request, clarification answers, search plan, postings, batch results, statistics, the brief and run notes. All of it is JSON-serialisable, so checkpoints survive restarts; fields several nodes add to (`clarifications`, `batch_results`, `run_notes`) use reducers.
+A single `StateGraph` over a typed, JSON-serialisable state:
 
-Flow: `intake -> assess_request -> (ask_user -> merge_answers -> assess_request) | plan_search -> approve_plan -> fetch_postings -> filter_postings -> (broaden_search, max 2 times) -> analyze_batch (parallel, via Send) -> analyze_market -> write_brief`. Routing lives in conditional edges, not inside nodes. The Adzuna API is a LangChain `@tool` bound to the model, which chooses queries and title variants; the code enforces the approved location and caps the calls.
+`intake → assess request ⇄ clarify → plan search → approve plan → fetch → filter (broaden if too few) → analyse batches in parallel → analyse market → write brief`
 
-**Key decision: computation is separate from interpretation.** Python calculates every number (counts, salary statistics, employer and skill frequencies, confidence, outlook). The LLM only judges and words things: is the request ambiguous, which titles to search, which skills a batch mentions, and the narrative. Each insight lists the postings behind it, so every figure traces back to real postings. The brief is validated with Pydantic and written as JSON and Markdown.
+- **Tool use:** the model calls an Adzuna `@tool` to choose queries and title variants. Code enforces the approved location and caps the calls.
+- **Scale:** postings are split into batches and analysed in parallel with `Send`.
+- **Key decision:** Python calculates every number; the LLM only interprets and words them. Each insight lists its source postings, and the brief is validated with Pydantic and exported as JSON and Markdown.
+- **Memory:** a LangGraph `Store` reuses saved currency, work mode and experience level, and says when it has.
 
-**Long-term memory (bonus):** a LangGraph `Store` remembers the currency, work mode and experience level the user types and reuses them on later requests. The run notes always say when a saved value was used.
+## Human-in-the-loop
 
-## 2. Human-in-the-loop
+The graph pauses with `interrupt()` at two points and resumes on the same thread:
 
-Two pauses, both with `interrupt()` and resumed by `Command(resume=...)` on the same `thread_id`:
-- **Clarification:** for an ambiguous request ("Engineer", "Texas") it asks 1-3 questions, merges the answers and continues. A clear request skips the pause.
-- **Plan approval:** the user approves, edits or rejects the search plan before anything is fetched.
+1. **Clarification:** an ambiguous request gets 1–3 questions; a clear one skips this step.
+2. **Plan approval:** the user approves, edits or rejects the search plan before any postings are fetched.
 
-A SQLite checkpointer stores the paused state, so runs resume even after a restart. On resume LangGraph re-runs the paused node from its top, so nothing before `interrupt()` has side effects. Loops are bounded: 2 clarification rounds, 3 plan attempts, 2 search retries. A blank answer is not asked again; the agent proceeds with the request as submitted and records that assumption.
+A SQLite checkpointer lets paused runs survive restarts. All loops are bounded.
 
-## 3. Failure modes (what it gets wrong, and why)
+## Reliability
 
-- **Skills are understated:** Adzuna returns short description excerpts, not full postings.
-- **Pay rests on few postings:** few adverts disclose salary. Confidence drops for small samples, but a median from a handful is still weak.
-- **The outlook measures demand only:** adverts say nothing about candidate supply or time-to-hire. The label is a heuristic I chose, not a measured outcome.
-- **Relevance is keyword-based:** borderline titles can be wrongly kept or dropped; seniority and work mode are read from keywords too.
-- **No currency conversion:** if the requested currency differs from the market's, the brief reports the market's and says so.
-- **Run-to-run variation:** skill extraction depends on which model answered (Gemini, Ollama or the curated list).
-- **Mostly tested with fakes:** a scripted LLM and a fake jobs API; real-model behaviour is checked only by the sample runs.
-- **Small deployment:** one process and no logins; on a free host, saved runs vanish on restart.
+Rate limits and API errors are retried with backoff. Malformed model output is repaired or passed to a fallback model. Sparse results broaden the search up to twice, and missing salaries are never invented.
 
-Handled edge cases: more than 200 postings (parallel batches), very few postings (broaden twice, then say so), missing or mixed salary data (disclosed and predicted pay kept apart, missing stays `None`), API rate limits and errors (retries with backoff, reported in run notes), malformed LLM output (Pydantic validation, repair prompts, fallback model).
+## Failure modes
 
-## 4. What I would build next
+- Skills are understated because Adzuna returns only description excerpts.
+- Few adverts disclose pay, so salary figures can rest on small samples.
+- The market outlook is a demand-only heuristic; it says nothing about candidate supply.
+- Keyword-based relevance filtering can misjudge borderline titles.
+- Automated tests use a scripted model and a fake jobs API, so real-model quality is checked only through sample runs.
+- The app runs as one process with no login, and free hosting loses saved runs on restart.
 
-1. A Postgres checkpointer and store, so a deployed instance keeps runs and preferences.
-2. A hand-labelled set of postings to measure skill-extraction accuracy and tune prompts.
-3. More data sources to approximate candidate supply, plus dated exchange rates for conversion.
-4. Outlook thresholds calibrated against real recruitment outcomes.
-5. Per-user login, and streaming progress in the interface.
+## What's next
+
+1. Move checkpoints and memory to Postgres.
+2. Measure skill-extraction accuracy on hand-labelled postings.
+3. Add candidate-supply data and calibrate the outlook against hiring outcomes.
+4. Add per-user login and live progress updates.
